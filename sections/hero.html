@@ -1,0 +1,151 @@
+<!-- Section Accueil -->
+<section id="hero" class="hero-section page-width">
+    <!-- Art décoratif SVG d'arrière-plan en Rouge & Noir -->
+    <svg class="hero-art" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true">
+        <defs>
+            <radialGradient id="heroArtGradient" cx="75%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#DC2626" stop-opacity="0.16" />
+                <stop offset="60%" stop-color="#0B0B0E" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="#0B0B0E" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="heroGridPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+                <path d="M 48 0 L 0 0 0 48" fill="none" stroke="currentColor" stroke-width="1"
+                    stroke-opacity="0.05" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#heroArtGradient)" />
+        <rect width="100%" height="100%" fill="url(#heroGridPattern)" />
+        <circle cx="860" cy="270" r="190" stroke="currentColor" stroke-opacity="0.08" stroke-width="1.5" />
+        <circle cx="860" cy="270" r="280" stroke="currentColor" stroke-opacity="0.05" stroke-width="1"
+            stroke-dasharray="4 8" />
+    </svg>
+
+    <div class="hero-grid-layout">
+        <div class="hero-content">
+            <!-- Cadre vectoriel inspiré du canvas de design avec poignées d'ancrage -->
+            <div class="hero-title-canvas">
+                <span class="hero-handle handle-tl" aria-hidden="true"></span>
+                <span class="hero-handle handle-tc" aria-hidden="true"></span>
+                <span class="hero-handle handle-tr" aria-hidden="true"></span>
+                <span class="hero-handle handle-ml" aria-hidden="true"></span>
+                <span class="hero-handle handle-mr" aria-hidden="true"></span>
+                <span class="hero-handle handle-bl" aria-hidden="true"></span>
+                <span class="hero-handle handle-bc" aria-hidden="true"></span>
+                <span class="hero-handle handle-br" aria-hidden="true"></span>
+
+                <div class="hero-canvas-meta">
+                    <span class="hero-canvas-tag eyebrow">PORTFOLIO // INGÉNIEUR</span>
+                    <div class="hero-canvas-badges" aria-hidden="true">
+                        <span class="hero-pill-icon">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="17" y1="7" x2="7" y2="17"></line>
+                                <polyline points="17 17 7 17 7 7"></polyline>
+                            </svg>
+                        </span>
+                        <span class="hero-pill-year">2026</span>
+                    </div>
+                </div>
+
+                <h1>Mohamed <span class="hero-last-name">LHIKIOUI</span></h1>
+
+                <svg class="hero-canvas-cursor" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M5 3L19 10.5L12.5 13L10 19.5L5 3Z" fill="var(--color-red)"
+                        stroke="var(--background)" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+            </div>
+
+            <h2>Transformation Digitale, Data &amp; IA</h2>
+
+            <p class="hero-tagline">
+                Conception d'applications full-stack, pipelines de données et systèmes intelligents.
+            </p>
+
+            <div class="hero-pillars" aria-label="Domaines clés">
+                <span class="hero-pillar-tag">IA &amp; Data</span>
+                <span class="hero-pillar-tag">Full-Stack</span>
+                <span class="hero-pillar-tag">Architecture Logicielle</span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn-hero-primary" aria-label="Découvrir mes projets">
+                    <span>Découvrir mes projets</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn-hero-secondary" aria-label="Me contacter">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <span>Me contacter</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-photo-wrapper">
+            <div class="hero-eyebrow eyebrow">
+                <span class="status-dot"></span>
+                <span>DIGITAL ENGINEERING &amp; AI</span>
+            </div>
+
+            <div class="hero-portrait-stage">
+                <span class="hero-handle handle-tl" aria-hidden="true"></span>
+                <span class="hero-handle handle-tc" aria-hidden="true"></span>
+                <span class="hero-handle handle-tr" aria-hidden="true"></span>
+                <span class="hero-handle handle-ml" aria-hidden="true"></span>
+                <span class="hero-handle handle-mr" aria-hidden="true"></span>
+                <span class="hero-handle handle-bl" aria-hidden="true"></span>
+                <span class="hero-handle handle-bc" aria-hidden="true"></span>
+                <span class="hero-handle handle-br" aria-hidden="true"></span>
+
+                <div class="hero-photo-frame">
+                    <img src="profile.png" alt="Photo de Mohamed Lhikioui" class="hero-photo">
+                </div>
+
+                <!-- Stack technologique flottante sur la bordure droite du portrait -->
+                <div class="hero-stack-dock" aria-label="Technologies principales">
+                    <span class="hero-stack-caption">STACK</span>
+                    <div class="hero-stack-tile" title="Intelligence Artificielle &amp; Data Science">
+                        <span>IA</span>
+                    </div>
+                    <div class="hero-stack-tile" title="Python &bull; FastAPI &bull; Scikit-Learn">
+                        <span>PY</span>
+                    </div>
+                    <div class="hero-stack-tile hero-stack-tile-accent"
+                        title="Développement Full-Stack &amp; Architecture Logicielle">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                            <line x1="14" y1="4" x2="10" y2="20"></line>
+                        </svg>
+                    </div>
+                    <svg class="hero-dock-arrow" width="32" height="24" viewBox="0 0 36 26" fill="none"
+                        aria-hidden="true">
+                        <path d="M33 4C24 4 14 10 5 18" stroke="var(--color-red)" stroke-width="1.6"
+                            stroke-linecap="round" />
+                        <path d="M10 19L4 19L5.5 13.5" stroke="var(--color-red)" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <div>IA &bull; DATA &bull; FULL-STACK</div>
+        <a href="#about" class="hero-scroll-cue" aria-label="Défiler vers la section À propos">
+            <span class="cue-arrow" aria-hidden="true">&#8600;</span>
+            <span>Découvrir le profil</span>
+            <span class="cue-arrow" aria-hidden="true">&#8601;</span>
+        </a>
+        <div class="hero-location">CASABLANCA, MAROC</div>
+    </div>
+</section>
