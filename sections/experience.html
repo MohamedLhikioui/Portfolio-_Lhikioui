@@ -1,8 +1,8 @@
-<!-- Section Expériences -->
+<!-- Section Expériences (Professionnelles, Associatives & Parcours Académique) -->
 <section id="experience" class="page-width content-page" aria-labelledby="experience-title">
     <div class="section-heading">
         <div>
-            <div class="eyebrow">03 // PARCOURS &amp; IMPACT</div>
+            <div class="eyebrow" data-i18n="exp.eyebrow">02 // PARCOURS &amp; FORMATION</div>
             <h2 id="experience-title" class="section-title">
                 <span class="section-title-badge" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -10,152 +10,238 @@
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
                     </svg>
                 </span>
-                <span class="section-title-text">Expériences</span>
+                <span class="section-title-text" data-i18n="exp.title">Expériences</span>
             </h2>
         </div>
-        <div class="eyebrow">RÉALISATIONS &amp; IMPACT</div>
+        <div class="eyebrow" data-i18n="exp.right_eyebrow">RÉALISATIONS &amp; CURSUS</div>
     </div>
 
-    <div class="exp-grid">
-        <!-- Expérience 1 : SGTM -->
-        <article class="exp-card">
-            <div class="exp-card-top">
-                <div class="exp-logo-box">
-                    <img src="assets/logos/sgtm.png" alt="Logo SGTM - Société Générale des Travaux du Maroc"
-                        class="exp-logo" loading="lazy" decoding="async">
+    <!-- Onglets interactifs : Professionnelles & Associatives / Parcours Académique -->
+    <div class="exp-tabs" role="tablist" data-i18n-aria="exp.tabs_aria" aria-label="Filtrer par type d'expérience">
+        <button type="button" class="exp-tab-btn is-active" role="tab" id="exp-tab-pro"
+            aria-selected="true" aria-controls="exp-panel-pro" data-exp-tab="pro">
+            <span data-i18n="exp.tab_pro">Professionnelles &amp; Associatives</span>
+            <span class="exp-tab-count">4</span>
+        </button>
+        <button type="button" class="exp-tab-btn" role="tab" id="exp-tab-academic"
+            aria-selected="false" aria-controls="exp-panel-academic" data-exp-tab="academic">
+            <span data-i18n="exp.tab_academic">Parcours Académique</span>
+            <span class="exp-tab-count">2</span>
+        </button>
+    </div>
+
+    <!-- Panneau 1 : Expériences Professionnelles & Associatives -->
+    <div class="exp-panel" id="exp-panel-pro" role="tabpanel" aria-labelledby="exp-tab-pro" data-exp-panel="pro">
+        <div class="exp-grid">
+            <!-- Expérience 1 : SGTM -->
+            <article class="exp-card">
+                <div class="exp-card-top exp-card-top--white">
+                    <div class="exp-logo-box exp-logo-box--banner">
+                        <img src="assets/logos/sgtm.png" alt="Logo SGTM - Société Générale des Travaux du Maroc"
+                            class="exp-logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="exp-meta-right">
+                        <span class="exp-num">01</span>
+                        <span class="exp-date" data-i18n="exp.e1.date">Juillet – Août</span>
+                    </div>
                 </div>
-                <div class="exp-meta-right">
-                    <span class="exp-num">01</span>
-                    <span class="exp-date">Juillet – Août 2026</span>
+
+                <h3 class="exp-role" data-i18n="exp.e1.role">Développeur Full-Stack (Stagiaire IT)</h3>
+                <div class="exp-org" data-i18n="exp.e1.org">SGTM (Société Générale des Travaux du Maroc) &bull; Casablanca</div>
+
+                <div class="exp-body">
+                    <p data-i18n-html="exp.e1.p1">
+                        <strong>Mission :</strong> Digitalisation des processus métiers du Bureau d'Études à travers la
+                        conception et le développement complet (from scratch) d'une plateforme web de gestion documentaire
+                        et de planification de tâches.
+                    </p>
+                    <p data-i18n-html="exp.e1.p2">
+                        <strong>Réalisations techniques :</strong> Architecture du Back-End avec la création d'APIs RESTful
+                        performantes, modélisation de la base de données relationnelle et développement d'une interface
+                        Front-End interactive.
+                    </p>
+                </div>
+
+                <div class="exp-tags">
+                    <span class="exp-tag">React</span>
+                    <span class="exp-tag">FastAPI</span>
+                    <span class="exp-tag">Python</span>
+                    <span class="exp-tag">MySQL</span>
+                </div>
+            </article>
+
+            <!-- Expérience 2 : Huawei -->
+            <article class="exp-card">
+                <div class="exp-card-top exp-card-top--red">
+                    <div class="exp-logo-box exp-logo-box--banner">
+                        <img src="assets/logos/huawei-white.svg" alt="Logo Huawei"
+                            class="exp-logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="exp-meta-right">
+                        <span class="exp-num">02</span>
+                        <span class="exp-date" data-i18n="exp.e2.date">20 – 28 Septembre</span>
+                    </div>
+                </div>
+
+                <h3 class="exp-role" data-i18n="exp.e2.role">Délégué Étudiant — Seeds for the Future</h3>
+                <div class="exp-org" data-i18n="exp.e2.org">Huawei Maroc &amp; MESRSI &bull; Shenzhen, Chine</div>
+
+                <div class="exp-body">
+                    <p data-i18n-html="exp.e2.p1">
+                        <strong>Mission :</strong> Sélectionné parmi <strong>18 talents marocains</strong> pour représenter le Maroc et SupTech Santé lors de <strong>10 jours de formation</strong> intensive du programme <em>Seeds for the Future</em> de Huawei à Shenzhen.
+                    </p>
+                    <p data-i18n-html="exp.e2.p2">
+                        <strong>Réalisations &amp; Immersion :</strong> Formation avancée en <strong>Huawei Cloud Stack (HCS)</strong>, sécurité <strong>VPC</strong>, entraînement de grands modèles d'IA, 5G et Data Centers. Visites du <em>Longgang Smart City Operation Center</em>, du <em>Shenzhen Electronic Market</em> et découverte des technologies drones <strong>DJI</strong>.
+                    </p>
+                </div>
+
+                <div class="exp-tags">
+                    <span class="exp-tag">Huawei Cloud (HCS)</span>
+                    <span class="exp-tag">VPC &amp; 5G</span>
+                    <span class="exp-tag">AI Large Models</span>
+                    <span class="exp-tag">Smart City &amp; DJI</span>
+                </div>
+            </article>
+
+            <!-- Expérience 3 : APEX DIGITAL -->
+            <article class="exp-card">
+                <div class="exp-card-top exp-card-top--white">
+                    <div class="exp-logo-box exp-logo-box--banner">
+                        <img src="assets/logos/apex.png" alt="Logo APEX DIGITAL" class="exp-logo" loading="lazy"
+                            decoding="async">
+                    </div>
+                    <div class="exp-meta-right">
+                        <span class="exp-num">03</span>
+                        <span class="exp-date" data-i18n="exp.e3.date">Mai – Présent</span>
+                    </div>
+                </div>
+
+                <h3 class="exp-role" data-i18n="exp.e3.role">Secrétaire Général</h3>
+                <div class="exp-org" data-i18n="exp.e3.org">APEX DIGITAL (Université Internationale Bleue)</div>
+
+                <div class="exp-body">
+                    <p data-i18n-html="exp.e3.p1">
+                        <strong>Mission :</strong> Pilotage de la gouvernance et de la stratégie organisationnelle au sein
+                        d'une communauté technologique et digitale étudiante.
+                    </p>
+                    <p data-i18n-html="exp.e3.p2">
+                        <strong>Réalisations :</strong> Direction de l'administration, optimisation des processus de
+                        documentation interne et supervision de la communication. Coordination des équipes de leadership
+                        (gestion de projet agile) pour assurer le succès des initiatives technologiques.
+                    </p>
+                </div>
+
+                <div class="exp-tags">
+                    <span class="exp-tag" data-i18n="exp.e3.tag1">Gouvernance Tech</span>
+                    <span class="exp-tag" data-i18n="exp.e3.tag2">Méthodes Agiles</span>
+                    <span class="exp-tag">Management</span>
+                </div>
+            </article>
+
+            <!-- Expérience 4 : AIESEC -->
+            <article class="exp-card">
+                <div class="exp-card-top exp-card-top--blue">
+                    <div class="exp-logo-box exp-logo-box--banner">
+                        <img src="assets/logos/aiesec.svg" alt="Logo AIESEC" class="exp-logo" loading="lazy" decoding="async">
+                    </div>
+                    <div class="exp-meta-right">
+                        <span class="exp-num">04</span>
+                        <span class="exp-date" data-i18n="exp.e4.date">Janvier</span>
+                    </div>
+                </div>
+
+                <h3 class="exp-role" data-i18n="exp.e4.role">Team Leader (Gestion de Projets)</h3>
+                <div class="exp-org" data-i18n="exp.e4.org">AIESEC &bull; Mohammedia</div>
+
+                <div class="exp-body">
+                    <p data-i18n-html="exp.e4.p1">
+                        <strong>Mission :</strong> Direction du département Outgoing Global Volunteer.
+                    </p>
+                    <p data-i18n-html="exp.e4.p2">
+                        <strong>Réalisations :</strong> Management d'équipe, suivi des indicateurs de performance (KPIs) et
+                        résolution de problèmes dans un environnement interculturel et collaboratif. Développement d'un
+                        leadership agile et d'une grande adaptabilité.
+                    </p>
+                </div>
+
+                <div class="exp-tags">
+                    <span class="exp-tag">Team Leadership</span>
+                    <span class="exp-tag">KPIs</span>
+                    <span class="exp-tag" data-i18n="exp.e4.tag3">Gestion de Projets</span>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Panneau 2 : Parcours Académique (Unifié École SupTech Santé • UIB avec liaison par points & trait) -->
+    <div class="exp-panel" id="exp-panel-academic" role="tabpanel" aria-labelledby="exp-tab-academic" data-exp-panel="academic" hidden>
+        <article class="academic-unified-card">
+            <!-- Bannière supérieure blanche pleine largeur avec les 2 logos officiels -->
+            <div class="academic-banner">
+                <div class="academic-banner-logos">
+                    <img src="assets/logos/suptech-sante.png" alt="Logo SupTech Santé - École Supérieure de Génie Biomédical et des Techniques de Santé" class="academic-banner-logo academic-banner-logo--suptech" loading="lazy" decoding="async">
+                    <span class="academic-banner-sep" aria-hidden="true"></span>
+                    <img src="assets/logos/uib.png" alt="Logo UIB - Université Internationale Bleue" class="academic-banner-logo academic-banner-logo--uib" loading="lazy" decoding="async">
+                </div>
+                <div class="academic-banner-school" data-i18n="academic.item1.school">
+                    École SupTech Santé &bull; Université Internationale Bleue
                 </div>
             </div>
 
-            <h3 class="exp-role">Développeur Full-Stack (Stagiaire IT)</h3>
-            <div class="exp-org">SGTM (Société Générale des Travaux du Maroc) &bull; Casablanca</div>
-
-            <div class="exp-body">
-                <p>
-                    <strong>Mission :</strong> Digitalisation des processus métiers du Bureau d'Études à travers la
-                    conception et le développement complet (from scratch) d'une plateforme web de gestion documentaire
-                    et de planification de tâches.
-                </p>
-                <p>
-                    <strong>Réalisations techniques :</strong> Architecture du Back-End avec la création d'APIs RESTful
-                    performantes, modélisation de la base de données relationnelle et développement d'une interface
-                    Front-End interactive.
-                </p>
-            </div>
-
-            <div class="exp-tags">
-                <span class="exp-tag">React</span>
-                <span class="exp-tag">FastAPI</span>
-                <span class="exp-tag">Python</span>
-                <span class="exp-tag">MySQL</span>
-            </div>
-        </article>
-
-        <!-- Expérience 2 : Huawei -->
-        <article class="exp-card">
-            <div class="exp-card-top">
-                <div class="exp-logo-box">
-                    <img src="https://1000logos.net/wp-content/uploads/2018/08/Huawei-Logo.png" alt="Logo Huawei"
-                        class="exp-logo" loading="lazy" decoding="async">
+            <!-- Liste reliée par points & trait vertical (même établissement) -->
+            <div class="academic-linked-steps">
+                <!-- Étape 1 : Cycle Ingénieur -->
+                <div class="academic-step-row academic-step-row--current">
+                    <div class="academic-step-rail" aria-hidden="true">
+                        <span class="academic-step-dot"></span>
+                        <span class="academic-step-line"></span>
+                    </div>
+                    <div class="academic-step-content">
+                        <div class="academic-card-top">
+                            <span class="academic-status">
+                                <span class="academic-status-dot" aria-hidden="true"></span>
+                                <span data-i18n="academic.item1.period">2ème année — En cours</span>
+                            </span>
+                            <span class="academic-step">01</span>
+                        </div>
+                        <h3 class="academic-degree" data-i18n="academic.item1.degree">
+                            Cycle Ingénieur — Génie Digital &amp; Intelligence Artificielle Appliquée en Santé
+                        </h3>
+                        <p class="academic-desc" data-i18n="academic.item1.desc">
+                            Formation d'ingénieur spécialisée dans l'architecture logicielle full-stack, la science des données, l'apprentissage automatique et la conception de systèmes d'information intelligents.
+                        </p>
+                        <div class="academic-tags">
+                            <span class="academic-tag" data-i18n="academic.item1.tag1">Ingénierie Digitale</span>
+                            <span class="academic-tag" data-i18n="academic.item1.tag2">Intelligence Artificielle</span>
+                            <span class="academic-tag" data-i18n="academic.item1.tag3">Data Science</span>
+                            <span class="academic-tag" data-i18n="academic.item1.tag4">Systèmes d'Information</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="exp-meta-right">
-                    <span class="exp-num">02</span>
-                    <span class="exp-date">Septembre 2026</span>
+
+                <!-- Étape 2 : Classe Préparatoire Intégrée -->
+                <div class="academic-step-row">
+                    <div class="academic-step-rail" aria-hidden="true">
+                        <span class="academic-step-dot"></span>
+                    </div>
+                    <div class="academic-step-content">
+                        <div class="academic-card-top">
+                            <span class="academic-period" data-i18n="academic.item2.period">Cycle Préparatoire Validé</span>
+                            <span class="academic-step">02</span>
+                        </div>
+                        <h3 class="academic-degree" data-i18n="academic.item2.degree">
+                            Classe Préparatoire Intégrée
+                        </h3>
+                        <p class="academic-desc" data-i18n="academic.item2.desc">
+                            Acquisition d'un socle scientifique et technique rigoureux en mathématiques appliquées, algorithmique avancée, structures de données et programmation système.
+                        </p>
+                        <div class="academic-tags">
+                            <span class="academic-tag" data-i18n="academic.item2.tag1">Mathématiques Appliquées</span>
+                            <span class="academic-tag" data-i18n="academic.item2.tag2">Algorithmique</span>
+                            <span class="academic-tag" data-i18n="academic.item2.tag3">Python &amp; C</span>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <h3 class="exp-role">Délégué Étudiant en Technologies de l'Information</h3>
-            <div class="exp-org">Programme « Seeds for the Future » - Huawei &bull; Shenzhen, Chine</div>
-
-            <div class="exp-body">
-                <p>
-                    <strong>Mission :</strong> Sélectionné parmi les meilleurs profils pour représenter le Maroc lors de
-                    ce programme international d'excellence au cœur de la Silicon Valley chinoise.
-                </p>
-                <p>
-                    <strong>Impact :</strong> Immersion intensive dans l'écosystème technologique mondial (visite de
-                    Huaqiangbei, rencontres d'experts). Analyse stratégique des dernières innovations en matière
-                    d'Intelligence Artificielle, Cloud Computing et infrastructures télécoms.
-                </p>
-            </div>
-
-            <div class="exp-tags">
-                <span class="exp-tag">Intelligence Artificielle</span>
-                <span class="exp-tag">Cloud Computing</span>
-                <span class="exp-tag">Télécommunications</span>
-                <span class="exp-tag">R&amp;D</span>
-            </div>
-        </article>
-
-        <!-- Expérience 3 : APEX DIGITAL -->
-        <article class="exp-card">
-            <div class="exp-card-top">
-                <div class="exp-logo-box">
-                    <img src="assets/logos/apex.png" alt="Logo APEX DIGITAL" class="exp-logo" loading="lazy"
-                        decoding="async">
-                </div>
-                <div class="exp-meta-right">
-                    <span class="exp-num">03</span>
-                    <span class="exp-date">Mai 2026 – Présent</span>
-                </div>
-            </div>
-
-            <h3 class="exp-role">Secrétaire Général</h3>
-            <div class="exp-org">APEX DIGITAL (Université Internationale Bleue)</div>
-
-            <div class="exp-body">
-                <p>
-                    <strong>Mission :</strong> Pilotage de la gouvernance et de la stratégie organisationnelle au sein
-                    d'une communauté technologique et digitale étudiante.
-                </p>
-                <p>
-                    <strong>Réalisations :</strong> Direction de l'administration, optimisation des processus de
-                    documentation interne et supervision de la communication. Coordination des équipes de leadership
-                    (gestion de projet agile) pour assurer le succès des initiatives technologiques.
-                </p>
-            </div>
-
-            <div class="exp-tags">
-                <span class="exp-tag">Gouvernance Tech</span>
-                <span class="exp-tag">Méthodes Agiles</span>
-                <span class="exp-tag">Management</span>
-            </div>
-        </article>
-
-        <!-- Expérience 4 : AIESEC -->
-        <article class="exp-card">
-            <div class="exp-card-top">
-                <div class="exp-logo-box">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/AIESEC-New-Logo1.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-                        alt="Logo AIESEC" class="exp-logo" loading="lazy" decoding="async">
-                </div>
-                <div class="exp-meta-right">
-                    <span class="exp-num">04</span>
-                    <span class="exp-date">Jusqu'en Janvier 2026</span>
-                </div>
-            </div>
-
-            <h3 class="exp-role">Team Leader (Gestion de Projets)</h3>
-            <div class="exp-org">AIESEC &bull; Mohammedia</div>
-
-            <div class="exp-body">
-                <p>
-                    <strong>Mission :</strong> Direction du département Outgoing Global Volunteer.
-                </p>
-                <p>
-                    <strong>Réalisations :</strong> Management d'équipe, suivi des indicateurs de performance (KPIs) et
-                    résolution de problèmes dans un environnement interculturel et collaboratif. Développement d'un
-                    leadership agile et d'une grande adaptabilité.
-                </p>
-            </div>
-
-            <div class="exp-tags">
-                <span class="exp-tag">Team Leadership</span>
-                <span class="exp-tag">KPIs</span>
-                <span class="exp-tag">Gestion de Projets</span>
             </div>
         </article>
     </div>

@@ -6,24 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="Portfolio de Mohamed Lhikioui - Élève Ingénieur en Ingénierie Digitale &amp; IA Appliquée à la Santé (SupTech Santé).">
-    <title>Mohamed Lhikioui - Portfolio</title>
+    <title>Mohamed Lhikioui — Portfolio Ingénierie Digitale, Data &amp; IA</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">
 
-    <!-- Détection précoce du thème pour éviter tout flash blanc/noir -->
+    <!-- Détection précoce de la langue pour éviter tout flash -->
     <script>
         try {
-            const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+            const savedLang = localStorage.getItem('lang');
+            if (savedLang === 'en' || savedLang === 'fr') {
+                document.documentElement.setAttribute('lang', savedLang);
+            }
         } catch (e) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('lang', 'fr');
         }
     </script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=10" defer></script>
 </head>
 
 <body>
@@ -31,38 +31,39 @@
     <!-- En-tête et navigation -->
     <header class="site-header">
         <div class="page-width header-inner">
-            <!-- Brand Logo : Monogramme MH -->
-            <a href="#hero" class="brand-link" aria-label="Accueil Mohamed Hakioui">
-                <div class="brand-logo-mark">
-                    <svg class="brand-logo-svg" width="56" height="39" viewBox="0 0 40 28" fill="none"
-                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <!-- Lettre M en blanc pur -->
-                        <path d="M2 26V2H8.2L13.8 16L19.4 2H25.6V26H20.6V9.8L15.1 23H12.5L7 9.8V26H2Z" fill="#FFFFFF" />
-                        <!-- Lettre H en rouge carmin #DC2626 -->
-                        <path d="M27 26V2H31.8V11.5H36.2V2H41V26H36.2V16H31.8V26H27Z" fill="#DC2626" />
+            <div class="header-left">
+                <!-- Bouton Menu Mobile aligné à gauche sur mobile/tablette -->
+                <button type="button" class="mobile-menu" id="mobile-menu-btn"
+                    data-i18n-aria="nav.open_menu" aria-label="Ouvrir le menu de navigation"
+                    aria-expanded="false" aria-controls="mobile-drawer">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
-                </div>
-            </a>
+                </button>
 
-            <!-- Bouton Menu Mobile (visible uniquement sur écran étroit) -->
-            <button class="mobile-menu" id="mobile-menu-btn" aria-label="Ouvrir le menu de navigation"
-                aria-expanded="false">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
+                <!-- Brand Logo : Monogramme MH -->
+                <a href="#hero" class="brand-link" data-i18n-aria="nav.brand_aria" aria-label="Accueil Mohamed Lhikioui">
+                    <div class="brand-logo-mark">
+                        <svg class="brand-logo-svg" width="56" height="39" viewBox="0 0 43 28" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M2 26V2H8.2L13.8 16L19.4 2H25.6V26H20.6V9.8L15.1 23H12.5L7 9.8V26H2Z" fill="#FFFFFF" />
+                            <path d="M27 26V2H31.8V11.5H36.2V2H41V26H36.2V16H31.8V26H27Z" fill="#DC2626" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
 
-            <!-- Navigation Principale avec icônes SVG et labels -->
-            <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+            <!-- Navigation Principale Desktop (ordre exact des 8 sections) -->
+            <nav class="main-nav" id="main-nav" data-i18n-aria="nav.main_aria" aria-label="Navigation principale">
                 <a href="#hero" class="nav-link nav-active">
                     <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
                     </svg>
-                    <span>ACCUEIL</span>
+                    <span data-i18n="nav.home">ACCUEIL</span>
                 </a>
                 <a href="#about" class="nav-link">
                     <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -70,7 +71,15 @@
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                         <circle cx="12" cy="7" r="4" />
                     </svg>
-                    <span>À PROPOS</span>
+                    <span data-i18n="nav.about">À PROPOS</span>
+                </a>
+                <a href="#experience" class="nav-link">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    <span data-i18n="nav.experience">EXPÉRIENCES</span>
                 </a>
                 <a href="#skills" class="nav-link">
                     <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -79,22 +88,31 @@
                         <polyline points="8 6 2 12 8 18" />
                         <line x1="14" y1="4" x2="10" y2="20" />
                     </svg>
-                    <span>COMPÉTENCES</span>
-                </a>
-                <a href="#experience" class="nav-link">
-                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                    </svg>
-                    <span>EXPÉRIENCES</span>
+                    <span data-i18n="nav.skills">COMPÉTENCES</span>
                 </a>
                 <a href="#projects" class="nav-link">
                     <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                     </svg>
-                    <span>PROJETS</span>
+                    <span data-i18n="nav.projects">PROJETS</span>
+                </a>
+                <a href="#certificates" class="nav-link">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="6" />
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                    </svg>
+                    <span data-i18n="nav.certificates">CERTIFICATS</span>
+                </a>
+                <a href="#gallery" class="nav-link">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    <span data-i18n="nav.gallery">GALERIE</span>
                 </a>
                 <a href="#contact" class="nav-link">
                     <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -102,15 +120,22 @@
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                         <polyline points="22 6 12 13 2 6" />
                     </svg>
-                    <span>CONTACT</span>
+                    <span data-i18n="nav.contact">CONTACT</span>
                 </a>
             </nav>
 
             <div class="header-actions">
-                <!-- Liens Sociaux GitHub & LinkedIn avec bordure rouge dans le header -->
-                <div class="header-social-links" aria-label="Réseaux sociaux">
-                    <a href="https://github.com/Hakioui0575" target="_blank" rel="noopener noreferrer"
-                        class="header-social-btn" aria-label="Profil GitHub de Mohamed Lhikioui" title="GitHub">
+                <!-- Sélecteur de langue FR | EN -->
+                <div class="lang-switcher" role="group" data-i18n-aria="nav.lang_aria" aria-label="Sélecteur de langue">
+                    <button type="button" class="lang-btn is-active" data-lang-switch="fr" aria-pressed="true">FR</button>
+                    <span class="lang-sep" aria-hidden="true">|</span>
+                    <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+                </div>
+
+                <!-- Liens Sociaux GitHub & LinkedIn -->
+                <div class="header-social-links" data-i18n-aria="nav.social_aria" aria-label="Réseaux sociaux">
+                    <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer"
+                        class="header-social-btn" aria-label="GitHub Mohamed Lhikioui" title="GitHub">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" clip-rule="evenodd"
                                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z">
@@ -119,7 +144,7 @@
                     </a>
                     <a href="https://www.linkedin.com/in/mohamed-lhikioui-0aaa2a2a3" target="_blank"
                         rel="noopener noreferrer" class="header-social-btn"
-                        aria-label="Profil LinkedIn de Mohamed Lhikioui" title="LinkedIn">
+                        aria-label="LinkedIn Mohamed Lhikioui" title="LinkedIn">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <circle cx="4.983" cy="5.009" r="2.188" />
                             <path
@@ -127,34 +152,6 @@
                         </svg>
                     </a>
                 </div>
-
-                <!-- Bouton de bascule Mode Clair / Mode Sombre -->
-                <button class="theme-toggle" id="theme-toggle" aria-label="Changer de thème (Clair / Sombre)"
-                    title="Changer de thème">
-                    <div class="theme-toggle-track">
-                        <span class="theme-icon-slot">
-                            <svg class="theme-svg theme-svg-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <circle cx="12" cy="12" r="5"></circle>
-                                <line x1="12" y1="1" x2="12" y2="3"></line>
-                                <line x1="12" y1="21" x2="12" y2="23"></line>
-                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                                <line x1="1" y1="12" x2="3" y2="12"></line>
-                                <line x1="21" y1="12" x2="23" y2="12"></line>
-                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                            </svg>
-                        </span>
-                        <span class="theme-thumb"></span>
-                        <span class="theme-icon-slot">
-                            <svg class="theme-svg theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </button>
 
                 <!-- Décoration d'angle graphique rayée rouge et blanc -->
                 <div class="header-corner-stripes" aria-hidden="true">
@@ -165,8 +162,130 @@
         </div>
     </header>
 
-    <!-- Conteneur principal : alimenté de façon modulaire depuis sections/*.html -->
-    <!-- Conteneur principal -->
+    <!-- Overlay & Menu Mobile Latéral Gauche -->
+    <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" hidden></div>
+    <aside class="mobile-drawer" id="mobile-drawer" data-i18n-aria="nav.drawer_aria" aria-label="Menu de navigation mobile" aria-hidden="true">
+        <div class="mobile-drawer-head">
+            <a href="#hero" class="brand-link mobile-drawer-brand" aria-label="Accueil Mohamed Lhikioui">
+                <svg class="brand-logo-svg" width="48" height="33" viewBox="0 0 43 28" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M2 26V2H8.2L13.8 16L19.4 2H25.6V26H20.6V9.8L15.1 23H12.5L7 9.8V26H2Z" fill="#FFFFFF" />
+                    <path d="M27 26V2H31.8V11.5H36.2V2H41V26H36.2V16H31.8V26H27Z" fill="#DC2626" />
+                </svg>
+            </a>
+            <button type="button" class="mobile-drawer-close" id="mobile-drawer-close"
+                data-i18n-aria="nav.close_menu" aria-label="Fermer le menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="mobile-drawer-nav" data-i18n-aria="nav.main_aria" aria-label="Navigation principale">
+            <a href="#hero" class="mobile-drawer-link nav-active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+                </svg>
+                <span data-i18n="nav.drawer_home">Accueil</span>
+            </a>
+            <a href="#about" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span data-i18n="nav.drawer_about">À propos</span>
+            </a>
+            <a href="#experience" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+                <span data-i18n="nav.drawer_experience">Expériences</span>
+            </a>
+            <a href="#skills" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                    <line x1="14" y1="4" x2="10" y2="20" />
+                </svg>
+                <span data-i18n="nav.drawer_skills">Compétences</span>
+            </a>
+            <a href="#projects" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+                <span data-i18n="nav.drawer_projects">Projets</span>
+            </a>
+            <a href="#certificates" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+                <span data-i18n="nav.drawer_certificates">Certificats</span>
+            </a>
+            <a href="#gallery" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
+                </svg>
+                <span data-i18n="nav.drawer_gallery">Galerie</span>
+            </a>
+            <a href="#contact" class="mobile-drawer-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22 6 12 13 2 6" />
+                </svg>
+                <span data-i18n="nav.drawer_contact">Contact</span>
+            </a>
+        </nav>
+
+        <div class="mobile-drawer-footer">
+            <div class="mobile-drawer-lang">
+                <span class="mobile-drawer-lang-label" data-i18n="nav.lang_label">Langue</span>
+                <div class="lang-switcher lang-switcher--drawer" role="group" data-i18n-aria="nav.lang_aria" aria-label="Sélecteur de langue">
+                    <button type="button" class="lang-btn is-active" data-lang-switch="fr" aria-pressed="true">FR</button>
+                    <span class="lang-sep" aria-hidden="true">|</span>
+                    <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+
+            <a href="assets/docs/CV_Mohamed_LHIKIOUI.pdf" download="CV_Mohamed_LHIKIOUI.pdf" target="_blank"
+                rel="noopener noreferrer" class="mobile-drawer-cv" data-cv-link>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="hero.cta_cv">Télécharger CV</span>
+            </a>
+
+            <div class="mobile-drawer-socials">
+                <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/mohamed-lhikioui-0aaa2a2a3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="4.983" cy="5.009" r="2.188" />
+                        <path d="M9.237 8.855v12.136h3.769v-6.009c0-1.584.298-3.118 2.262-3.118 1.936 0 1.961 1.811 1.961 3.218v5.909h3.771v-6.602c0-3.241-.697-5.736-4.48-5.736-1.818 0-3.03 1.002-3.529 1.954h-.051V8.855H9.237zM3.102 8.855h3.766v12.136H3.102z" />
+                    </svg>
+                </a>
+                <a href="mailto:mohamed.hakioui2005@gmail.com" aria-label="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Conteneur principal (ordre exact des 8 sections) -->
     <main id="content" aria-label="Contenu principal">
         <!-- Section Accueil -->
         <section id="hero" class="hero-section page-width">
@@ -205,17 +324,7 @@
                         <span class="hero-handle handle-br" aria-hidden="true"></span>
 
                         <div class="hero-canvas-meta">
-                            <span class="hero-canvas-tag eyebrow">PORTFOLIO // INGÉNIEUR</span>
-                            <div class="hero-canvas-badges" aria-hidden="true">
-                                <span class="hero-pill-icon">
-                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <line x1="17" y1="7" x2="7" y2="17"></line>
-                                        <polyline points="17 17 7 17 7 7"></polyline>
-                                    </svg>
-                                </span>
-                                <span class="hero-pill-year">2026</span>
-                            </div>
+                            <span class="hero-canvas-tag eyebrow" data-i18n="hero.badge_tag">PORTFOLIO // INGÉNIEUR</span>
                         </div>
 
                         <h1>Mohamed <span class="hero-last-name">LHIKIOUI</span></h1>
@@ -227,34 +336,45 @@
                         </svg>
                     </div>
 
-                    <h2>Transformation Digitale, Data &amp; IA</h2>
+                    <h2 data-i18n="hero.subtitle">Transformation Digitale, Data &amp; IA</h2>
 
-                    <p class="hero-tagline">
+                    <p class="hero-tagline" data-i18n="hero.tagline">
                         Conception d'applications full-stack, pipelines de données et systèmes intelligents.
                     </p>
 
-                    <div class="hero-pillars" aria-label="Domaines clés">
-                        <span class="hero-pillar-tag">IA &amp; Data</span>
-                        <span class="hero-pillar-tag">Full-Stack</span>
-                        <span class="hero-pillar-tag">Architecture Logicielle</span>
+                    <div class="hero-pillars" data-i18n-aria="hero.pillars_aria" aria-label="Domaines clés">
+                        <span class="hero-pillar-tag" data-i18n="hero.pillar1">IA &amp; Data</span>
+                        <span class="hero-pillar-tag" data-i18n="hero.pillar2">Full-Stack</span>
+                        <span class="hero-pillar-tag" data-i18n="hero.pillar3">Architecture Logicielle</span>
                     </div>
 
                     <div class="hero-actions">
-                        <a href="#projects" class="btn-hero-primary" aria-label="Découvrir mes projets">
-                            <span>Découvrir mes projets</span>
+                        <a href="#projects" class="btn-hero-primary" data-i18n-aria="hero.cta_projects" aria-label="Découvrir mes projets">
+                            <span data-i18n="hero.cta_projects">Découvrir mes projets</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
-                        <a href="#contact" class="btn-hero-secondary" aria-label="Me contacter">
+                        <a href="assets/docs/CV_Mohamed_LHIKIOUI.pdf" download="CV_Mohamed_LHIKIOUI.pdf" target="_blank"
+                            rel="noopener noreferrer" class="btn-hero-cv" data-cv-link data-i18n-aria="hero.cta_cv_aria"
+                            aria-label="Télécharger le CV de Mohamed Lhikioui">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span data-i18n="hero.cta_cv">Télécharger CV</span>
+                        </a>
+                        <a href="#contact" class="btn-hero-secondary" data-i18n-aria="hero.cta_contact" aria-label="Me contacter">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                             </svg>
-                            <span>Me contacter</span>
+                            <span data-i18n="hero.cta_contact">Me contacter</span>
                         </a>
                     </div>
                 </div>
@@ -310,13 +430,13 @@
             </div>
 
             <div class="hero-bottom">
-                <div>IA &bull; DATA &bull; FULL-STACK</div>
-                <a href="#about" class="hero-scroll-cue" aria-label="Défiler vers la section À propos">
+                <div data-i18n="hero.bottom_left">IA &bull; DATA &bull; FULL-STACK</div>
+                <a href="#about" class="hero-scroll-cue" data-i18n-aria="hero.scroll_aria" aria-label="Défiler vers la section À propos">
                     <span class="cue-arrow" aria-hidden="true">&#8600;</span>
-                    <span>Découvrir le profil</span>
+                    <span data-i18n="hero.scroll_cue">Découvrir le profil</span>
                     <span class="cue-arrow" aria-hidden="true">&#8601;</span>
                 </a>
-                <div class="hero-location">CASABLANCA, MAROC</div>
+                <div class="hero-location" data-i18n="hero.location">CASABLANCA, MAROC</div>
             </div>
         </section>
 
@@ -324,7 +444,7 @@
         <section id="about" class="about-section page-width content-page" aria-labelledby="about-title">
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">01 // PROFIL &amp; VISION</div>
+                    <div class="eyebrow" data-i18n="about.eyebrow">01 // PROFIL &amp; VISION</div>
                     <h2 id="about-title" class="section-title">
                         <span class="section-title-badge" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -333,56 +453,291 @@
                                 <circle cx="12" cy="7" r="4" />
                             </svg>
                         </span>
-                        <span class="section-title-text">À Propos</span>
+                        <span class="section-title-text" data-i18n="about.title">À Propos</span>
                     </h2>
                 </div>
             </div>
 
             <div class="about-grid">
                 <div class="about-narrative">
-                    <h3 class="about-lead">Concevoir des systèmes digitaux intelligents, de la donnée au produit.</h3>
-                    <p>
+                    <h3 class="about-lead" data-i18n="about.lead">Concevoir des systèmes digitaux intelligents, de la donnée au produit.</h3>
+                    <p data-i18n-html="about.p1">
                         Spécialisé en ingénierie digitale, data et intelligence artificielle, je conçois des architectures
                         logicielles complètes — du <span class="about-accent">développement full-stack</span> à l'exploitation de <span class="about-accent">modèles prédictifs</span>. Mon
                         objectif : transformer des besoins métiers complexes en applications fiables, rapides et directement
                         exploitables en production.
                     </p>
-                    <p>
+                    <p data-i18n-html="about.p2">
                         J'interviens à l'intersection de la technique et de la <span class="about-accent">stratégie digitale</span>, avec une approche pragmatique
                         centrée sur la qualité des données, la clarté des interfaces et la maintenabilité du code. Chaque projet
                         est pensé pour apporter une valeur mesurable et accompagner efficacement la <span class="about-accent">transformation numérique</span>.
                     </p>
                 </div>
 
-                <div class="profile-json" aria-label="Profil au format JSON">
+                <div class="profile-json" data-i18n-aria="about.json_aria" aria-label="Profil au format JSON">
                     <div class="profile-json-header">
                         <span class="profile-json-filename"><span class="profile-json-dot" aria-hidden="true"></span>profile.json</span>
-                        <button type="button" class="profile-json-copy" aria-label="Copier le contenu JSON">
-                            <svg class="profile-json-icon profile-json-icon-copy" width="14" height="14"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            <svg class="profile-json-icon profile-json-icon-check" width="14" height="14"
-                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12"></polyline>
-                            </svg>
-                            <span class="profile-json-copy-label">Copier</span>
-                        </button>
                     </div>
                     <pre class="profile-json-pre"><code class="profile-json-code"><span class="json-brace">{</span>
-  <span class="json-key">"role"</span><span class="json-punct">:</span> <span class="json-string">"Digital &amp; AI Engineering"</span><span class="json-punct">,</span>
-  <span class="json-key">"focus"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
-    <span class="json-string">"Full-Stack"</span><span class="json-punct">,</span>
-    <span class="json-string">"Data Science"</span><span class="json-punct">,</span>
-    <span class="json-string">"AI Systems"</span>
-  <span class="json-punct">],</span>
-  <span class="json-key">"approach"</span><span class="json-punct">:</span> <span class="json-string">"Clean architecture &amp; measurable impact"</span><span class="json-punct">,</span>
-  <span class="json-key">"location"</span><span class="json-punct">:</span> <span class="json-string">"Casablanca, MA"</span>
-<span class="json-brace">}</span></code></pre>
+          <span class="json-key">"role"</span><span class="json-punct">:</span> <span class="json-string">"Digital &amp; AI Engineering"</span><span class="json-punct">,</span>
+          <span class="json-key">"focus"</span><span class="json-punct">:</span> <span class="json-punct">[</span>
+            <span class="json-string">"Full-Stack"</span><span class="json-punct">,</span>
+            <span class="json-string">"Data Science"</span><span class="json-punct">,</span>
+            <span class="json-string">"AI Systems"</span>
+          <span class="json-punct">],</span>
+          <span class="json-key">"approach"</span><span class="json-punct">:</span> <span class="json-string">"Clean architecture &amp; measurable impact"</span><span class="json-punct">,</span>
+          <span class="json-key">"location"</span><span class="json-punct">:</span> <span class="json-string">"Casablanca, MA"</span>
+        <span class="json-brace">}</span></code></pre>
                 </div>
+            </div>
+        </section>
+
+        <!-- Section Expériences (Professionnelles, Associatives & Parcours Académique) -->
+        <section id="experience" class="page-width content-page" aria-labelledby="experience-title">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow" data-i18n="exp.eyebrow">02 // PARCOURS &amp; FORMATION</div>
+                    <h2 id="experience-title" class="section-title">
+                        <span class="section-title-badge" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                        </span>
+                        <span class="section-title-text" data-i18n="exp.title">Expériences</span>
+                    </h2>
+                </div>
+                <div class="eyebrow" data-i18n="exp.right_eyebrow">RÉALISATIONS &amp; CURSUS</div>
+            </div>
+
+            <!-- Onglets interactifs : Professionnelles & Associatives / Parcours Académique -->
+            <div class="exp-tabs" role="tablist" data-i18n-aria="exp.tabs_aria" aria-label="Filtrer par type d'expérience">
+                <button type="button" class="exp-tab-btn is-active" role="tab" id="exp-tab-pro"
+                    aria-selected="true" aria-controls="exp-panel-pro" data-exp-tab="pro">
+                    <span data-i18n="exp.tab_pro">Professionnelles &amp; Associatives</span>
+                    <span class="exp-tab-count">4</span>
+                </button>
+                <button type="button" class="exp-tab-btn" role="tab" id="exp-tab-academic"
+                    aria-selected="false" aria-controls="exp-panel-academic" data-exp-tab="academic">
+                    <span data-i18n="exp.tab_academic">Parcours Académique</span>
+                    <span class="exp-tab-count">2</span>
+                </button>
+            </div>
+
+            <!-- Panneau 1 : Expériences Professionnelles & Associatives -->
+            <div class="exp-panel" id="exp-panel-pro" role="tabpanel" aria-labelledby="exp-tab-pro" data-exp-panel="pro">
+                <div class="exp-grid">
+                    <!-- Expérience 1 : SGTM -->
+                    <article class="exp-card">
+                        <div class="exp-card-top exp-card-top--white">
+                            <div class="exp-logo-box exp-logo-box--banner">
+                                <img src="assets/logos/sgtm.png" alt="Logo SGTM - Société Générale des Travaux du Maroc"
+                                    class="exp-logo" loading="lazy" decoding="async">
+                            </div>
+                            <div class="exp-meta-right">
+                                <span class="exp-num">01</span>
+                                <span class="exp-date" data-i18n="exp.e1.date">Juillet – Août</span>
+                            </div>
+                        </div>
+
+                        <h3 class="exp-role" data-i18n="exp.e1.role">Développeur Full-Stack (Stagiaire IT)</h3>
+                        <div class="exp-org" data-i18n="exp.e1.org">SGTM (Société Générale des Travaux du Maroc) &bull; Casablanca</div>
+
+                        <div class="exp-body">
+                            <p data-i18n-html="exp.e1.p1">
+                                <strong>Mission :</strong> Digitalisation des processus métiers du Bureau d'Études à travers la
+                                conception et le développement complet (from scratch) d'une plateforme web de gestion documentaire
+                                et de planification de tâches.
+                            </p>
+                            <p data-i18n-html="exp.e1.p2">
+                                <strong>Réalisations techniques :</strong> Architecture du Back-End avec la création d'APIs RESTful
+                                performantes, modélisation de la base de données relationnelle et développement d'une interface
+                                Front-End interactive.
+                            </p>
+                        </div>
+
+                        <div class="exp-tags">
+                            <span class="exp-tag">React</span>
+                            <span class="exp-tag">FastAPI</span>
+                            <span class="exp-tag">Python</span>
+                            <span class="exp-tag">MySQL</span>
+                        </div>
+                    </article>
+
+                    <!-- Expérience 2 : Huawei -->
+                    <article class="exp-card">
+                        <div class="exp-card-top exp-card-top--red">
+                            <div class="exp-logo-box exp-logo-box--banner">
+                                <img src="assets/logos/huawei-white.svg" alt="Logo Huawei"
+                                    class="exp-logo" loading="lazy" decoding="async">
+                            </div>
+                            <div class="exp-meta-right">
+                                <span class="exp-num">02</span>
+                                <span class="exp-date" data-i18n="exp.e2.date">20 – 28 Septembre</span>
+                            </div>
+                        </div>
+
+                        <h3 class="exp-role" data-i18n="exp.e2.role">Délégué Étudiant — Seeds for the Future</h3>
+                        <div class="exp-org" data-i18n="exp.e2.org">Huawei Maroc &amp; MESRSI &bull; Shenzhen, Chine</div>
+
+                        <div class="exp-body">
+                            <p data-i18n-html="exp.e2.p1">
+                                <strong>Mission :</strong> Sélectionné parmi <strong>18 talents marocains</strong> pour représenter le Maroc et SupTech Santé lors de <strong>10 jours de formation</strong> intensive du programme <em>Seeds for the Future</em> de Huawei à Shenzhen.
+                            </p>
+                            <p data-i18n-html="exp.e2.p2">
+                                <strong>Réalisations &amp; Immersion :</strong> Formation avancée en <strong>Huawei Cloud Stack (HCS)</strong>, sécurité <strong>VPC</strong>, entraînement de grands modèles d'IA, 5G et Data Centers. Visites du <em>Longgang Smart City Operation Center</em>, du <em>Shenzhen Electronic Market</em> et découverte des technologies drones <strong>DJI</strong>.
+                            </p>
+                        </div>
+
+                        <div class="exp-tags">
+                            <span class="exp-tag">Huawei Cloud (HCS)</span>
+                            <span class="exp-tag">VPC &amp; 5G</span>
+                            <span class="exp-tag">AI Large Models</span>
+                            <span class="exp-tag">Smart City &amp; DJI</span>
+                        </div>
+                    </article>
+
+                    <!-- Expérience 3 : APEX DIGITAL -->
+                    <article class="exp-card">
+                        <div class="exp-card-top exp-card-top--white">
+                            <div class="exp-logo-box exp-logo-box--banner">
+                                <img src="assets/logos/apex.png" alt="Logo APEX DIGITAL" class="exp-logo" loading="lazy"
+                                    decoding="async">
+                            </div>
+                            <div class="exp-meta-right">
+                                <span class="exp-num">03</span>
+                                <span class="exp-date" data-i18n="exp.e3.date">Mai – Présent</span>
+                            </div>
+                        </div>
+
+                        <h3 class="exp-role" data-i18n="exp.e3.role">Secrétaire Général</h3>
+                        <div class="exp-org" data-i18n="exp.e3.org">APEX DIGITAL (Université Internationale Bleue)</div>
+
+                        <div class="exp-body">
+                            <p data-i18n-html="exp.e3.p1">
+                                <strong>Mission :</strong> Pilotage de la gouvernance et de la stratégie organisationnelle au sein
+                                d'une communauté technologique et digitale étudiante.
+                            </p>
+                            <p data-i18n-html="exp.e3.p2">
+                                <strong>Réalisations :</strong> Direction de l'administration, optimisation des processus de
+                                documentation interne et supervision de la communication. Coordination des équipes de leadership
+                                (gestion de projet agile) pour assurer le succès des initiatives technologiques.
+                            </p>
+                        </div>
+
+                        <div class="exp-tags">
+                            <span class="exp-tag" data-i18n="exp.e3.tag1">Gouvernance Tech</span>
+                            <span class="exp-tag" data-i18n="exp.e3.tag2">Méthodes Agiles</span>
+                            <span class="exp-tag">Management</span>
+                        </div>
+                    </article>
+
+                    <!-- Expérience 4 : AIESEC -->
+                    <article class="exp-card">
+                        <div class="exp-card-top exp-card-top--blue">
+                            <div class="exp-logo-box exp-logo-box--banner">
+                                <img src="assets/logos/aiesec.svg" alt="Logo AIESEC" class="exp-logo" loading="lazy" decoding="async">
+                            </div>
+                            <div class="exp-meta-right">
+                                <span class="exp-num">04</span>
+                                <span class="exp-date" data-i18n="exp.e4.date">Janvier</span>
+                            </div>
+                        </div>
+
+                        <h3 class="exp-role" data-i18n="exp.e4.role">Team Leader (Gestion de Projets)</h3>
+                        <div class="exp-org" data-i18n="exp.e4.org">AIESEC &bull; Mohammedia</div>
+
+                        <div class="exp-body">
+                            <p data-i18n-html="exp.e4.p1">
+                                <strong>Mission :</strong> Direction du département Outgoing Global Volunteer.
+                            </p>
+                            <p data-i18n-html="exp.e4.p2">
+                                <strong>Réalisations :</strong> Management d'équipe, suivi des indicateurs de performance (KPIs) et
+                                résolution de problèmes dans un environnement interculturel et collaboratif. Développement d'un
+                                leadership agile et d'une grande adaptabilité.
+                            </p>
+                        </div>
+
+                        <div class="exp-tags">
+                            <span class="exp-tag">Team Leadership</span>
+                            <span class="exp-tag">KPIs</span>
+                            <span class="exp-tag" data-i18n="exp.e4.tag3">Gestion de Projets</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Panneau 2 : Parcours Académique (Unifié École SupTech Santé • UIB avec liaison par points & trait) -->
+            <div class="exp-panel" id="exp-panel-academic" role="tabpanel" aria-labelledby="exp-tab-academic" data-exp-panel="academic" hidden>
+                <article class="academic-unified-card">
+                    <!-- Bannière supérieure blanche pleine largeur avec les 2 logos officiels -->
+                    <div class="academic-banner">
+                        <div class="academic-banner-logos">
+                            <img src="assets/logos/suptech-sante.png" alt="Logo SupTech Santé - École Supérieure de Génie Biomédical et des Techniques de Santé" class="academic-banner-logo academic-banner-logo--suptech" loading="lazy" decoding="async">
+                            <span class="academic-banner-sep" aria-hidden="true"></span>
+                            <img src="assets/logos/uib.png" alt="Logo UIB - Université Internationale Bleue" class="academic-banner-logo academic-banner-logo--uib" loading="lazy" decoding="async">
+                        </div>
+                        <div class="academic-banner-school" data-i18n="academic.item1.school">
+                            École SupTech Santé &bull; Université Internationale Bleue
+                        </div>
+                    </div>
+
+                    <!-- Liste reliée par points & trait vertical (même établissement) -->
+                    <div class="academic-linked-steps">
+                        <!-- Étape 1 : Cycle Ingénieur -->
+                        <div class="academic-step-row academic-step-row--current">
+                            <div class="academic-step-rail" aria-hidden="true">
+                                <span class="academic-step-dot"></span>
+                                <span class="academic-step-line"></span>
+                            </div>
+                            <div class="academic-step-content">
+                                <div class="academic-card-top">
+                                    <span class="academic-status">
+                                        <span class="academic-status-dot" aria-hidden="true"></span>
+                                        <span data-i18n="academic.item1.period">2ème année — En cours</span>
+                                    </span>
+                                    <span class="academic-step">01</span>
+                                </div>
+                                <h3 class="academic-degree" data-i18n="academic.item1.degree">
+                                    Cycle Ingénieur — Génie Digital &amp; Intelligence Artificielle Appliquée en Santé
+                                </h3>
+                                <p class="academic-desc" data-i18n="academic.item1.desc">
+                                    Formation d'ingénieur spécialisée dans l'architecture logicielle full-stack, la science des données, l'apprentissage automatique et la conception de systèmes d'information intelligents.
+                                </p>
+                                <div class="academic-tags">
+                                    <span class="academic-tag" data-i18n="academic.item1.tag1">Ingénierie Digitale</span>
+                                    <span class="academic-tag" data-i18n="academic.item1.tag2">Intelligence Artificielle</span>
+                                    <span class="academic-tag" data-i18n="academic.item1.tag3">Data Science</span>
+                                    <span class="academic-tag" data-i18n="academic.item1.tag4">Systèmes d'Information</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Étape 2 : Classe Préparatoire Intégrée -->
+                        <div class="academic-step-row">
+                            <div class="academic-step-rail" aria-hidden="true">
+                                <span class="academic-step-dot"></span>
+                            </div>
+                            <div class="academic-step-content">
+                                <div class="academic-card-top">
+                                    <span class="academic-period" data-i18n="academic.item2.period">Cycle Préparatoire Validé</span>
+                                    <span class="academic-step">02</span>
+                                </div>
+                                <h3 class="academic-degree" data-i18n="academic.item2.degree">
+                                    Classe Préparatoire Intégrée
+                                </h3>
+                                <p class="academic-desc" data-i18n="academic.item2.desc">
+                                    Acquisition d'un socle scientifique et technique rigoureux en mathématiques appliquées, algorithmique avancée, structures de données et programmation système.
+                                </p>
+                                <div class="academic-tags">
+                                    <span class="academic-tag" data-i18n="academic.item2.tag1">Mathématiques Appliquées</span>
+                                    <span class="academic-tag" data-i18n="academic.item2.tag2">Algorithmique</span>
+                                    <span class="academic-tag" data-i18n="academic.item2.tag3">Python &amp; C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -390,7 +745,7 @@
         <section id="skills" class="skills-section page-width content-page" aria-labelledby="skills-title">
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">02 // EXPERTISE TECHNIQUE</div>
+                    <div class="eyebrow" data-i18n="skills.eyebrow">03 // EXPERTISE TECHNIQUE</div>
                     <h2 id="skills-title" class="section-title">
                         <span class="section-title-badge" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -400,69 +755,73 @@
                                 <line x1="14" y1="4" x2="10" y2="20" />
                             </svg>
                         </span>
-                        <span class="section-title-text">Compétences</span>
+                        <span class="section-title-text" data-i18n="skills.title">Compétences</span>
                     </h2>
                 </div>
-                <div class="skills-legend" aria-label="Légende de maîtrise">
+                <div class="skills-legend" data-i18n-aria="skills.legend_aria" aria-label="Légende de maîtrise">
                     <span class="skills-legend-item">
                         <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
-                        <span>Pratique &amp; Projets</span>
+                        <span data-i18n="skills.legend_core">Pratique &amp; Projets</span>
                     </span>
                     <span class="skills-legend-item">
                         <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
-                        <span>Fondamentaux &amp; Exploration</span>
+                        <span data-i18n="skills.legend_base">Fondamentaux &amp; Exploration</span>
                     </span>
                 </div>
             </div>
 
-            <div class="skills-filters" role="tablist" aria-label="Filtrer les compétences par domaine">
+            <div class="skills-filters" role="tablist" data-i18n-aria="skills.filters_aria" aria-label="Filtrer les compétences par domaine">
                 <button type="button" class="skills-filter-btn is-active" role="tab" aria-selected="true"
-                    data-filter="all">Tout</button>
+                    data-filter="all" data-i18n="skills.filter_all">Tout</button>
                 <button type="button" class="skills-filter-btn" role="tab" aria-selected="false"
-                    data-filter="ai">IA &amp; Data</button>
+                    data-filter="ai" data-i18n="skills.filter_ai">IA &amp; Data</button>
                 <button type="button" class="skills-filter-btn" role="tab" aria-selected="false"
-                    data-filter="web">Full-Stack</button>
+                    data-filter="web" data-i18n="skills.filter_web">Full-Stack</button>
                 <button type="button" class="skills-filter-btn" role="tab" aria-selected="false"
-                    data-filter="data">Data &amp; SI</button>
+                    data-filter="data" data-i18n="skills.filter_data">Data &amp; SI</button>
                 <button type="button" class="skills-filter-btn" role="tab" aria-selected="false"
-                    data-filter="cloud">Cloud &amp; Outils</button>
+                    data-filter="cloud" data-i18n="skills.filter_cloud">Cloud &amp; Outils</button>
             </div>
 
             <div class="skills-matrix">
                 <!-- Carte 1 : IA & Data Science -->
                 <article class="skills-card" data-cat="ai">
                     <div class="skills-card-head">
-                        <h3>IA &amp; Data Science</h3>
+                        <h3 data-i18n="skills.card1_title">IA &amp; Data Science</h3>
                         <span class="skills-card-tag">AI / DATA</span>
                     </div>
                     <ul class="skills-pills">
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg">
+                                src="assets/logos/tech/python.svg">
                             <span>Python</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle>
+                                <line x1="8" y1="7.5" x2="11" y2="15.5"></line><line x1="16" y1="7.5" x2="13" y2="15.5"></line><line x1="8.5" y1="6" x2="15.5" y2="6"></line>
+                            </svg>
                             <span>Machine Learning</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg">
+                                src="assets/logos/tech/scikitlearn.svg">
                             <span>Scikit-learn</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo skill-logo-light-bg" width="16" height="16" alt="" loading="lazy"
                                 decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg">
+                                src="assets/logos/tech/pandas.svg">
                             <span>Pandas</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg">
+                                src="assets/logos/tech/numpy.svg">
                             <span>NumPy</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
@@ -473,30 +832,52 @@
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="5" r="2"></circle><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="19" r="2"></circle><circle cx="12" cy="12" r="2"></circle>
+                                <path d="M12 7v3M10.5 13.5L7.5 17.5M13.5 13.5l3 4"></path>
+                            </svg>
                             <span>Random Forest</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
-                            <span>Analyse Exploratoire (EDA)</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span data-i18n="skills.eda">Analyse Exploratoire (EDA)</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line>
+                            </svg>
                             <span>Prompt Engineering</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
-                            <span>IA Générative</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"></path>
+                            </svg>
+                            <span data-i18n="skills.genai">IA Générative</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
-                            <span>Apprentissage non supervisé</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="8" cy="8" r="2.5"></circle><circle cx="16" cy="9" r="2.5"></circle><circle cx="11" cy="16" r="2.5"></circle>
+                            </svg>
+                            <span data-i18n="skills.unsupervised">Apprentissage non supervisé</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
-                            <span>Systèmes Experts</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect>
+                            </svg>
+                            <span data-i18n="skills.expert_sys">Systèmes Experts</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 7h16M4 12h10M4 17h13"></path>
+                            </svg>
                             <span>Prolog</span>
                         </li>
                     </ul>
@@ -505,53 +886,61 @@
                 <!-- Carte 2 : Développement Full-Stack -->
                 <article class="skills-card" data-cat="web">
                     <div class="skills-card-head">
-                        <h3>Développement Full-Stack</h3>
+                        <h3 data-i18n="skills.card2_title">Développement Full-Stack</h3>
                         <span class="skills-card-tag">FULL-STACK</span>
                     </div>
                     <ul class="skills-pills">
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg">
+                                src="assets/logos/tech/react.svg">
                             <span>React.js</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg">
+                                src="assets/logos/tech/javascript.svg">
                             <span>JavaScript (ES6+)</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg">
+                                src="assets/logos/tech/fastapi.svg">
                             <span>FastAPI</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg">
+                                src="assets/logos/tech/html5.svg">
                             <span>HTML5</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg">
+                                src="assets/logos/tech/css3.svg">
                             <span>CSS3</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
                             <span>REST APIs</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg">
+                                src="assets/logos/tech/streamlit.svg">
                             <span>Streamlit</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
-                            <span>Architecture Backend</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="3" width="20" height="7" rx="1"></rect><rect x="2" y="14" width="20" height="7" rx="1"></rect>
+                                <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line><line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                            </svg>
+                            <span data-i18n="skills.backend_arch">Architecture Backend</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
@@ -565,14 +954,14 @@
                 <!-- Carte 3 : Bases de Données & SI -->
                 <article class="skills-card" data-cat="data">
                     <div class="skills-card-head">
-                        <h3>Bases de Données &amp; SI</h3>
+                        <h3 data-i18n="skills.card3_title">Bases de Données &amp; SI</h3>
                         <span class="skills-card-tag">DATA / SI</span>
                     </div>
                     <ul class="skills-pills">
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg">
+                                src="assets/logos/tech/mysql.svg">
                             <span>MySQL</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
@@ -583,15 +972,25 @@
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
-                            <span>Modélisation &amp; Normalisation</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1"></rect><path d="M10 6.5h4M17.5 10v4"></path>
+                            </svg>
+                            <span data-i18n="skills.db_modeling">Modélisation &amp; Normalisation</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
-                            <span>Systèmes d'Information</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                            <span data-i18n="skills.info_sys">Systèmes d'Information</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
-                            <span>Gestion Documentaire (GED)</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                            <span data-i18n="skills.dms">Gestion Documentaire (GED)</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
@@ -601,6 +1000,9 @@
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
                             <span>Data Mining</span>
                         </li>
                     </ul>
@@ -609,14 +1011,14 @@
                 <!-- Carte 4 : Cloud, Réseaux & Outils -->
                 <article class="skills-card" data-cat="cloud">
                     <div class="skills-card-head">
-                        <h3>Cloud, Réseaux &amp; Outils</h3>
+                        <h3 data-i18n="skills.card4_title">Cloud, Réseaux &amp; Outils</h3>
                         <span class="skills-card-tag">CLOUD / OPS</span>
                     </div>
                     <ul class="skills-pills">
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg">
+                                src="assets/logos/tech/git.svg">
                             <span>Git</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
@@ -631,13 +1033,13 @@
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg">
+                                src="assets/logos/tech/vscode.svg">
                             <span>VS Code</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg">
+                                src="assets/logos/tech/c.svg">
                             <span>C</span>
                         </li>
                         <li class="skill-pill skill-pill--core">
@@ -648,204 +1050,52 @@
                         </li>
                         <li class="skill-pill skill-pill--core">
                             <span class="skill-dot skill-dot-core" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line>
+                            </svg>
                             <span>FPDF</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
                             <img class="skill-logo" width="16" height="16" alt="" loading="lazy" decoding="async"
-                                src="https://cdn.simpleicons.org/huawei/CF0A2C">
+                                src="assets/logos/huawei.svg">
                             <span>Huawei Cloud Stack</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                            </svg>
                             <span>Cloud &amp; VPC</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
-                            <span>5G &amp; Réseaux TCP/IP</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line>
+                            </svg>
+                            <span data-i18n="skills.networks">5G &amp; Réseaux TCP/IP</span>
                         </li>
                         <li class="skill-pill skill-pill--base">
                             <span class="skill-dot skill-dot-base" aria-hidden="true"></span>
-                            <span>Cybersécurité</span>
+                            <svg class="skill-logo skill-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span data-i18n="skills.cyber">Cybersécurité</span>
                         </li>
                     </ul>
                 </article>
             </div>
 
-            <div class="skills-soft" aria-label="Compétences transversales et leadership">
-                <span class="skills-soft-label">LEADERSHIP &amp; TRANSVERSAL</span>
+            <div class="skills-soft" data-i18n-aria="skills.soft_aria" aria-label="Compétences transversales et leadership">
+                <span class="skills-soft-label" data-i18n="skills.soft_label">LEADERSHIP &amp; TRANSVERSAL</span>
                 <ul class="skills-soft-list">
-                    <li>Leadership</li>
-                    <li>Gestion de projet</li>
-                    <li>Esprit analytique</li>
-                    <li>Résolution de problèmes</li>
-                    <li>Communication professionnelle</li>
-                    <li>Collaboration internationale</li>
+                    <li data-i18n="skills.soft1">Leadership</li>
+                    <li data-i18n="skills.soft2">Gestion de projet</li>
+                    <li data-i18n="skills.soft3">Esprit analytique</li>
+                    <li data-i18n="skills.soft4">Résolution de problèmes</li>
+                    <li data-i18n="skills.soft5">Communication professionnelle</li>
+                    <li data-i18n="skills.soft6">Collaboration internationale</li>
                 </ul>
-            </div>
-        </section>
-
-        <!-- Section Expériences -->
-        <section id="experience" class="page-width content-page" aria-labelledby="experience-title">
-            <div class="section-heading">
-                <div>
-                    <div class="eyebrow">03 // PARCOURS &amp; IMPACT</div>
-                    <h2 id="experience-title" class="section-title">
-                        <span class="section-title-badge" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                            </svg>
-                        </span>
-                        <span class="section-title-text">Expériences</span>
-                    </h2>
-                </div>
-                <div class="eyebrow">RÉALISATIONS &amp; IMPACT</div>
-            </div>
-
-            <div class="exp-grid">
-                <!-- Expérience 1 : SGTM -->
-                <article class="exp-card">
-                    <div class="exp-card-top">
-                        <div class="exp-logo-box">
-                            <img src="assets/logos/sgtm.png" alt="Logo SGTM - Société Générale des Travaux du Maroc"
-                                class="exp-logo" loading="lazy" decoding="async">
-                        </div>
-                        <div class="exp-meta-right">
-                            <span class="exp-num">01</span>
-                            <span class="exp-date">Juillet – Août 2026</span>
-                        </div>
-                    </div>
-
-                    <h3 class="exp-role">Développeur Full-Stack (Stagiaire IT)</h3>
-                    <div class="exp-org">SGTM (Société Générale des Travaux du Maroc) &bull; Casablanca</div>
-
-                    <div class="exp-body">
-                        <p>
-                            <strong>Mission :</strong> Digitalisation des processus métiers du Bureau d'Études à travers
-                            la conception et le développement complet (from scratch) d'une plateforme web de gestion
-                            documentaire et de planification de tâches.
-                        </p>
-                        <p>
-                            <strong>Réalisations techniques :</strong> Architecture du Back-End avec la création d'APIs
-                            RESTful performantes, modélisation de la base de données relationnelle et développement
-                            d'une interface Front-End interactive.
-                        </p>
-                    </div>
-
-                    <div class="exp-tags">
-                        <span class="exp-tag">React</span>
-                        <span class="exp-tag">FastAPI</span>
-                        <span class="exp-tag">Python</span>
-                        <span class="exp-tag">MySQL</span>
-                    </div>
-                </article>
-
-                <!-- Expérience 2 : Huawei -->
-                <article class="exp-card">
-                    <div class="exp-card-top">
-                        <div class="exp-logo-box">
-                            <img src="https://1000logos.net/wp-content/uploads/2018/08/Huawei-Logo.png"
-                                alt="Logo Huawei" class="exp-logo" loading="lazy" decoding="async">
-                        </div>
-                        <div class="exp-meta-right">
-                            <span class="exp-num">02</span>
-                            <span class="exp-date">Septembre 2026</span>
-                        </div>
-                    </div>
-
-                    <h3 class="exp-role">Délégué Étudiant en Technologies de l'Information</h3>
-                    <div class="exp-org">Programme « Seeds for the Future » - Huawei &bull; Shenzhen, Chine</div>
-
-                    <div class="exp-body">
-                        <p>
-                            <strong>Mission :</strong> Sélectionné parmi les meilleurs profils pour représenter le Maroc
-                            lors de ce programme international d'excellence au cœur de la Silicon Valley chinoise.
-                        </p>
-                        <p>
-                            <strong>Impact :</strong> Immersion intensive dans l'écosystème technologique mondial
-                            (visite de Huaqiangbei, rencontres d'experts). Analyse stratégique des dernières innovations
-                            en matière d'Intelligence Artificielle, Cloud Computing et infrastructures télécoms.
-                        </p>
-                    </div>
-
-                    <div class="exp-tags">
-                        <span class="exp-tag">Intelligence Artificielle</span>
-                        <span class="exp-tag">Cloud Computing</span>
-                        <span class="exp-tag">Télécommunications</span>
-                        <span class="exp-tag">R&amp;D</span>
-                    </div>
-                </article>
-
-                <!-- Expérience 3 : APEX DIGITAL -->
-                <article class="exp-card">
-                    <div class="exp-card-top">
-                        <div class="exp-logo-box">
-                            <img src="assets/logos/apex.png" alt="Logo APEX DIGITAL" class="exp-logo" loading="lazy"
-                                decoding="async">
-                        </div>
-                        <div class="exp-meta-right">
-                            <span class="exp-num">03</span>
-                            <span class="exp-date">Mai 2026 – Présent</span>
-                        </div>
-                    </div>
-
-                    <h3 class="exp-role">Secrétaire Général</h3>
-                    <div class="exp-org">APEX DIGITAL (Université Internationale Bleue)</div>
-
-                    <div class="exp-body">
-                        <p>
-                            <strong>Mission :</strong> Pilotage de la gouvernance et de la stratégie organisationnelle
-                            au sein d'une communauté technologique et digitale étudiante.
-                        </p>
-                        <p>
-                            <strong>Réalisations :</strong> Direction de l'administration, optimisation des processus de
-                            documentation interne et supervision de la communication. Coordination des équipes de
-                            leadership (gestion de projet agile) pour assurer le succès des initiatives technologiques.
-                        </p>
-                    </div>
-
-                    <div class="exp-tags">
-                        <span class="exp-tag">Gouvernance Tech</span>
-                        <span class="exp-tag">Méthodes Agiles</span>
-                        <span class="exp-tag">Management</span>
-                    </div>
-                </article>
-
-                <!-- Expérience 4 : AIESEC -->
-                <article class="exp-card">
-                    <div class="exp-card-top">
-                        <div class="exp-logo-box">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/AIESEC-New-Logo1.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-                                alt="Logo AIESEC" class="exp-logo" loading="lazy" decoding="async">
-                        </div>
-                        <div class="exp-meta-right">
-                            <span class="exp-num">04</span>
-                            <span class="exp-date">Jusqu'en Janvier 2026</span>
-                        </div>
-                    </div>
-
-                    <h3 class="exp-role">Team Leader (Gestion de Projets)</h3>
-                    <div class="exp-org">AIESEC &bull; Mohammedia</div>
-
-                    <div class="exp-body">
-                        <p>
-                            <strong>Mission :</strong> Direction du département Outgoing Global Volunteer.
-                        </p>
-                        <p>
-                            <strong>Réalisations :</strong> Management d'équipe, suivi des indicateurs de performance
-                            (KPIs) et résolution de problèmes dans un environnement interculturel et collaboratif.
-                            Développement d'un leadership agile et d'une grande adaptabilité.
-                        </p>
-                    </div>
-
-                    <div class="exp-tags">
-                        <span class="exp-tag">Team Leadership</span>
-                        <span class="exp-tag">KPIs</span>
-                        <span class="exp-tag">Gestion de Projets</span>
-                    </div>
-                </article>
             </div>
         </section>
 
@@ -853,40 +1103,39 @@
         <section id="projects" class="page-width home-projects content-page" aria-labelledby="projects-title">
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">04 // TRAVAUX &amp; CRÉATIONS</div>
+                    <div class="eyebrow" data-i18n="proj.eyebrow">04 // TRAVAUX &amp; CRÉATIONS</div>
                     <h2 id="projects-title" class="section-title">
                         <span class="section-title-badge" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                             </svg>
                         </span>
-                        <span class="section-title-text">Projets Techniques</span>
+                        <span class="section-title-text" data-i18n="proj.title">Projets Techniques</span>
                     </h2>
                 </div>
-                <a href="https://github.com/Hakioui0575" target="_blank" rel="noopener noreferrer"
-                    class="all-projects eyebrow">
+                <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer" class="all-projects eyebrow" data-i18n="proj.github_link">
                     VOIR TOUT SUR GITHUB &rarr;
                 </a>
             </div>
 
             <div class="project-grid">
-                <!-- Projet 1 : Lhikioui Care -->
+                <!-- Projet 1 : Lhikioui Care (SIH) -->
                 <article class="project-card">
-                    <div class="project-visual project-visual--logo">
+                    <div class="project-visual project-visual--photo">
+                        <img src="assets/logos/project-lhikioui-care-cover.jpg" alt="Hôpital Lhikioui - Lhikioui Care SIH" class="project-cover-img"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-meta-bar">
                         <span class="project-index">01</span>
-                        <div class="project-logo-box">
-                            <img src="assets/logos/hopitalh.png" alt="Logo Hôpital Lhikioui" class="project-logo-img"
-                                loading="lazy" decoding="async">
-                        </div>
-                        <span class="project-category">SAAS // FULL-STACK &bull; DATA SCIENCE</span>
+                        <span class="project-category" data-i18n="proj.p1.cat">SAAS // FULL-STACK &bull; DATA SCIENCE</span>
                     </div>
 
                     <div class="project-content">
-                        <h3>Lhikioui Care</h3>
-                        <p class="project-subtitle">
-                            Système d'Information interactif SaaS intégrant des modèles d'intelligence artificielle pour
-                            l'aide à la décision clinique.
+                        <h3>Lhikioui Care — SIH</h3>
+                        <p class="project-subtitle" data-i18n="proj.p1.subtitle">
+                            Système d'Information Hospitalier interactif SaaS intégrant des modèles d'intelligence artificielle pour l'aide
+                            à la décision clinique.
                         </p>
 
                         <div class="tags">
@@ -897,21 +1146,31 @@
                             <span>Scikit-Learn</span>
                         </div>
 
+                        <div class="project-actions">
+                            <a href="https://github.com/MohamedLhikioui/lhikioui-care-sih" target="_blank" rel="noopener noreferrer"
+                                class="project-github-btn" data-project-repo="lhikioui-care">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span data-i18n="proj.github_btn">Code source</span>
+                            </a>
+                        </div>
+
                         <details>
                             <summary>
-                                <span>Détails techniques du projet</span>
+                                <span data-i18n="proj.details_summary">Détails techniques du projet</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M9 18l6-6-6-6" />
                                 </svg>
                             </summary>
                             <div class="project-details">
-                                <p><strong>Mission :</strong> Conception et développement complet d'une solution
-                                    logicielle web intégrant des workflows d'IA pour le traitement en temps réel des
-                                    données de santé.</p>
-                                <p><strong>Réalisations :</strong> Interface interactive de consultation de données
-                                    médicales, intégration de pipelines de classification prédictive et architecture
-                                    backend fluide et modulaire.</p>
+                                <p data-i18n-html="proj.p1.d1"><strong>Mission :</strong> Conception et développement complet d'une solution logicielle web
+                                    intégrant des workflows d'IA pour le traitement en temps réel des données de santé.</p>
+                                <p data-i18n-html="proj.p1.d2"><strong>Réalisations :</strong> Interface interactive de consultation de données médicales,
+                                    intégration de pipelines de classification prédictive et architecture backend fluide et
+                                    modulaire.</p>
                             </div>
                         </details>
                     </div>
@@ -919,54 +1178,52 @@
 
                 <!-- Projet 2 : HealthBridge AI -->
                 <article class="project-card">
-                    <div class="project-visual">
+                    <div class="project-visual project-visual--photo project-visual--contain-light">
+                        <img src="assets/logos/project-healthbridge-cover.jpg" alt="Logo HealthBridge AI - Smart Triage, Better Care, Healthier Futures" class="project-cover-img"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-meta-bar">
                         <span class="project-index">02</span>
-                        <!-- Bridge Mark avec SVG Rouge & Noir -->
-                        <div class="bridge-mark">
-                            <svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <circle cx="31" cy="31" r="28" stroke="currentColor" stroke-opacity="0.2"
-                                    stroke-width="1.5" />
-                                <path d="M15 39 C 21 23, 41 23, 47 39" stroke="#DC2626" stroke-width="2.5"
-                                    stroke-linecap="round" />
-                                <line x1="20" y1="39" x2="20" y2="33" stroke="currentColor" stroke-width="1.5" />
-                                <line x1="26" y1="39" x2="26" y2="28" stroke="currentColor" stroke-width="1.5" />
-                                <line x1="31" y1="39" x2="31" y2="27" stroke="#DC2626" stroke-width="2" />
-                                <line x1="36" y1="39" x2="36" y2="28" stroke="currentColor" stroke-width="1.5" />
-                                <line x1="42" y1="39" x2="42" y2="33" stroke="currentColor" stroke-width="1.5" />
-                                <line x1="10" y1="39" x2="52" y2="39" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" />
-                            </svg>
-                        </div>
-                        <span class="project-category">R&amp;D // INNOVATION DE RUPTURE</span>
+                        <span class="project-category" data-i18n="proj.p2.cat">R&amp;D // INNOVATION DE RUPTURE</span>
                     </div>
 
                     <div class="project-content">
                         <h3>HealthBridge AI</h3>
-                        <p class="project-subtitle">
+                        <p class="project-subtitle" data-i18n="proj.p2.subtitle">
                             Solution d'IA de rupture développée et soumise à la compétition internationale d'innovation
-                            étudiante 2026.
+                            étudiante.
                         </p>
 
                         <div class="project-award">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="8" r="6"></circle>
                                 <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
                             </svg>
-                            <span>Bronze Award &mdash; China International Innovation Competition 2026</span>
+                            <span data-i18n="proj.p2.award">Bronze Award &mdash; China International Innovation Competition</span>
                         </div>
 
                         <div class="tags">
-                            <span>Intelligence Artificielle</span>
+                            <span data-i18n="proj.p2.tag1">Intelligence Artificielle</span>
                             <span>MedTech</span>
                             <span>R&amp;D</span>
-                            <span>China Competition 2026</span>
+                            <span>China Competition</span>
                         </div>
 
                         <div class="project-actions">
-                            <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank"
-                                rel="noopener noreferrer" class="project-cert-btn" aria-haspopup="dialog"
-                                aria-expanded="false" aria-controls="healthbridge-cert-popover">
+                            <!-- TODO: Remplacer par le vrai lien GitHub si dépôt public dédié -->
+                            <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer"
+                                class="project-github-btn" data-project-repo="healthbridge-ai">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span data-i18n="proj.github_btn">Code source</span>
+                            </a>
+
+                            <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank" rel="noopener noreferrer"
+                                class="project-cert-btn" aria-haspopup="dialog" aria-expanded="false"
+                                aria-controls="healthbridge-cert-popover">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -974,57 +1231,160 @@
                                     <line x1="16" y1="13" x2="8" y2="13"></line>
                                     <line x1="16" y1="17" x2="8" y2="17"></line>
                                 </svg>
-                                <span>Voir le certificat</span>
+                                <span data-i18n="proj.cert_btn">Voir le certificat</span>
                                 <svg class="project-cert-ext" width="13" height="13" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
                                     <path d="M7 17L17 7"></path>
                                     <path d="M7 7h10v10"></path>
                                 </svg>
                             </a>
 
                             <div id="healthbridge-cert-popover" class="cert-popover" role="dialog"
-                                aria-label="Aperçu du certificat HealthBridge AI" hidden>
+                                data-i18n-aria="proj.popover_aria" aria-label="Aperçu du certificat HealthBridge AI" hidden>
                                 <div class="cert-popover-header">
                                     <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank"
                                         rel="noopener noreferrer" class="cert-popover-cta">
-                                        <span>Cliquer pour voir le PDF</span>
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round" aria-hidden="true">
+                                        <span data-i18n="proj.popover_cta">Cliquer pour voir le PDF</span>
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M7 17L17 7"></path>
                                             <path d="M7 7h10v10"></path>
                                         </svg>
                                     </a>
                                     <button type="button" class="cert-popover-close"
-                                        aria-label="Fermer l'aperçu">&times;</button>
+                                        data-i18n-aria="proj.popover_close" aria-label="Fermer l'aperçu">&times;</button>
                                 </div>
-                                <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank"
-                                    rel="noopener noreferrer" class="cert-popover-preview"
-                                    aria-label="Ouvrir le certificat HealthBridge AI en grand dans un nouvel onglet">
+                                <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank" rel="noopener noreferrer"
+                                    class="cert-popover-preview"
+                                    data-i18n-aria="proj.popover_open_aria" aria-label="Ouvrir le certificat HealthBridge AI en grand dans un nouvel onglet">
                                     <iframe class="cert-popover-frame" title="Miniature du certificat HealthBridge AI"
                                         tabindex="-1"
                                         data-src="assets/docs/certificat-healthbridge-ai.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"></iframe>
-                                    <span class="cert-popover-overlay">Cliquer pour voir le PDF</span>
+                                    <span class="cert-popover-overlay" data-i18n="proj.popover_cta">Cliquer pour voir le PDF</span>
                                 </a>
                             </div>
                         </div>
 
                         <details>
                             <summary>
-                                <span>Détails techniques du projet</span>
+                                <span data-i18n="proj.details_summary">Détails techniques du projet</span>
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M9 18l6-6-6-6" />
                                 </svg>
                             </summary>
                             <div class="project-details">
-                                <p><strong>Mission :</strong> Ingénierie et soumission d'une solution de pointe lors de
-                                    la <em>China International College Students' Innovation Competition 2026</em>
-                                    (Division Maroc).</p>
-                                <p><strong>Réalisations :</strong> Démarche R&amp;D exploratoire pour répondre aux
-                                    verrous technologiques du secteur, modélisation conceptuelle à haute valeur ajoutée
-                                    et soutenance technique d'excellence.</p>
+                                <p data-i18n-html="proj.p2.d1"><strong>Mission :</strong> Ingénierie et soumission d'une solution de pointe lors de la
+                                    <em>China International College Students' Innovation Competition</em> (Division Maroc).
+                                </p>
+                                <p data-i18n-html="proj.p2.d2"><strong>Réalisations :</strong> Démarche R&amp;D exploratoire pour répondre aux verrous
+                                    technologiques du secteur, modélisation conceptuelle à haute valeur ajoutée et soutenance
+                                    technique d'excellence.</p>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Projet 3 : SGTM Document Management System -->
+                <article class="project-card">
+                    <div class="project-visual project-visual--photo">
+                        <img src="assets/logos/project-sgtm-cover.jpg" alt="Chantier SGTM - Document Management System" class="project-cover-img"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-meta-bar">
+                        <span class="project-index">03</span>
+                        <span class="project-category" data-i18n="proj.p3.cat">ENTERPRISE // FULL-STACK GED</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h3 data-i18n="proj.p3.title">SGTM — Document Management System</h3>
+                        <p class="project-subtitle" data-i18n="proj.p3.subtitle">
+                            Plateforme web de gestion électronique documentaire (GED) et de planification des tâches conçue pour le Bureau d'Études de la SGTM.
+                        </p>
+
+                        <div class="tags">
+                            <span>React</span>
+                            <span>FastAPI</span>
+                            <span>Python</span>
+                            <span>MySQL</span>
+                            <span>REST API</span>
+                        </div>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/MohamedLhikioui/SGTM-document-management-system" target="_blank" rel="noopener noreferrer"
+                                class="project-github-btn" data-project-repo="sgtm-dms">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span data-i18n="proj.github_btn">Code source</span>
+                            </a>
+                        </div>
+
+                        <details>
+                            <summary>
+                                <span data-i18n="proj.details_summary">Détails techniques du projet</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </summary>
+                            <div class="project-details">
+                                <p data-i18n-html="proj.p3.d1"><strong>Mission :</strong> Conception complète (from scratch) d'un outil interne pour centraliser les documents techniques, suivre les validations et planifier les tâches des ingénieurs.</p>
+                                <p data-i18n-html="proj.p3.d2"><strong>Réalisations :</strong> API RESTful sécurisée avec FastAPI, base de données MySQL normalisée et tableau de bord interactif en React.</p>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Projet 4 : Medical Data Visualizer -->
+                <article class="project-card">
+                    <div class="project-visual project-visual--photo">
+                        <img src="assets/logos/project-medical-data-cover.jpg" alt="Medical Data Visualizer - Analyse cardiovasculaire" class="project-cover-img"
+                            loading="lazy" decoding="async">
+                    </div>
+                    <div class="project-meta-bar">
+                        <span class="project-index">04</span>
+                        <span class="project-category" data-i18n="proj.p4.cat">DATA SCIENCE // HEALTH ANALYTICS</span>
+                    </div>
+
+                    <div class="project-content">
+                        <h3 data-i18n="proj.p4.title">Medical Data Visualizer</h3>
+                        <p class="project-subtitle" data-i18n="proj.p4.subtitle">
+                            Pipeline d'analyse exploratoire (EDA) et de visualisation statistique de données médicales cardiovasculaires en Python.
+                        </p>
+
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Seaborn</span>
+                            <span>Matplotlib</span>
+                            <span>NumPy</span>
+                        </div>
+
+                        <div class="project-actions">
+                            <a href="https://github.com/MohamedLhikioui/medical_data_visualizer" target="_blank" rel="noopener noreferrer"
+                                class="project-github-btn" data-project-repo="medical-data-visualizer">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span data-i18n="proj.github_btn">Code source</span>
+                            </a>
+                        </div>
+
+                        <details>
+                            <summary>
+                                <span data-i18n="proj.details_summary">Détails techniques du projet</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18l6-6-6-6" />
+                                </svg>
+                            </summary>
+                            <div class="project-details">
+                                <p data-i18n-html="proj.p4.d1"><strong>Mission :</strong> Nettoyage de données cliniques, calcul d'indicateurs biométriques (IMC) et extraction de corrélations liées aux pathologies cardiovasculaires.</p>
+                                <p data-i18n-html="proj.p4.d2"><strong>Réalisations :</strong> Génération automatisée de graphiques catégoriels et matrices de corrélation (heatmaps) avec Seaborn et Matplotlib.</p>
                             </div>
                         </details>
                     </div>
@@ -1032,11 +1392,515 @@
             </div>
         </section>
 
+        <!-- Section Certificats -->
+        <section id="certificates" class="page-width content-page" aria-labelledby="certificates-title">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow" data-i18n="certs.eyebrow">05 // ACCRÉDITATIONS &amp; PRIX</div>
+                    <h2 id="certificates-title" class="section-title">
+                        <span class="section-title-badge" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="6" />
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                            </svg>
+                        </span>
+                        <span class="section-title-text" data-i18n="certs.title">Certificats</span>
+                    </h2>
+                </div>
+                <div class="eyebrow" data-i18n="certs.count_badge">12 CERTIFICATS OFFICIELS</div>
+            </div>
+
+            <div class="certs-toolbar">
+                <div class="certs-filters" role="tablist" data-i18n-aria="certs.filters_aria" aria-label="Filtrer les certificats par domaine">
+                    <button type="button" class="certs-filter-btn is-active" role="tab" aria-selected="true"
+                        data-cert-filter="all" data-i18n="certs.filter_all">Tout (12)</button>
+                    <button type="button" class="certs-filter-btn" role="tab" aria-selected="false"
+                        data-cert-filter="award" data-i18n="certs.filter_award">Distinctions &amp; Recherche (2)</button>
+                    <button type="button" class="certs-filter-btn" role="tab" aria-selected="false"
+                        data-cert-filter="ai" data-i18n="certs.filter_ai">IA &amp; Data (2)</button>
+                    <button type="button" class="certs-filter-btn" role="tab" aria-selected="false"
+                        data-cert-filter="web" data-i18n="certs.filter_web">Full-Stack &amp; Web (4)</button>
+                    <button type="button" class="certs-filter-btn" role="tab" aria-selected="false"
+                        data-cert-filter="dev" data-i18n="certs.filter_dev">Programmation &amp; Outils (4)</button>
+                </div>
+            </div>
+
+            <div class="certs-grid">
+                <!-- 1. China International Innovation Competition Bronze Award -->
+                <article class="cert-card cert-card--featured" data-cert-cat="award"
+                    data-cert-src="assets/certificates/china-innovation-healthbridge-ai-2026.pdf"
+                    data-cert-title-key="certs.c1.title"
+                    data-cert-issuer-key="certs.c1.issuer"
+                    data-cert-date-key="certs.c1.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--cicsic">
+                            <img src="assets/logos/certificates/cicsic.svg?v=2" alt="Logo CICSIC Beijing Institute of Technology" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c1.date">Juillet</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c1.title">Certificate of Honor — Bronze Award (HealthBridge AI)</h3>
+                    <p class="cert-meta" data-i18n="certs.c1.meta">China International College Students' Innovation Competition (Division Maroc) — Chef d'équipe.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_award">Prix International</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/china-innovation-healthbridge-ai-2026.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 10. IEEE / ITB — ICISS 2025 -->
+                <article class="cert-card cert-card--featured" data-cert-cat="award"
+                    data-cert-src="assets/certificates/ieee-itb-iciss-2025.pdf"
+                    data-cert-title-key="certs.c10.title"
+                    data-cert-issuer-key="certs.c10.issuer"
+                    data-cert-date-key="certs.c10.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--ieee">
+                            <img src="assets/logos/certificates/ieee.svg?v=2" alt="Logo IEEE" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c10.date">3–4 Sept. 2025</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c10.title">ICISS 2025 — International Conference on ICT for Smart Society</h3>
+                    <p class="cert-meta" data-i18n="certs.c10.meta">Certificat d'appréciation — Participation scientifique à la conférence internationale organisée par l'Institut Teknologi Bandung.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_conf">Conférence IEEE</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/ieee-itb-iciss-2025.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Anthropic — Claude 101 -->
+                <article class="cert-card" data-cert-cat="ai"
+                    data-cert-src="assets/certificates/anthropic-claude-101.pdf"
+                    data-cert-title-key="certs.c2.title"
+                    data-cert-issuer-key="certs.c2.issuer"
+                    data-cert-date-key="certs.c2.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--anthropic">
+                            <img src="assets/logos/certificates/anthropic.svg?v=2" alt="Logo Anthropic" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c2.date">Certifié</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c2.title">Claude 101 — Certificate of Completion</h3>
+                    <p class="cert-meta" data-i18n="certs.c2.meta">Fondamentaux des grands modèles de langage (LLM), ingénierie de prompts et intégration responsable de l'IA.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_ai">IA Générative</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/anthropic-claude-101.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. freeCodeCamp — Data Analysis with Python -->
+                <article class="cert-card" data-cert-cat="ai"
+                    data-cert-src="assets/certificates/freecodecamp-data-analysis-python.pdf"
+                    data-cert-title-key="certs.c3.title"
+                    data-cert-issuer-key="certs.c3.issuer"
+                    data-cert-date-key="certs.c3.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--fcc">
+                            <img src="assets/logos/certificates/freecodecamp.svg?v=2" alt="Logo freeCodeCamp" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c3.date">2 Sept. 2025</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c3.title">Data Analysis with Python — Developer Certification</h3>
+                    <p class="cert-meta" data-i18n="certs.c3.meta">Certification développeur représentant environ 300 heures de pratique (NumPy, Pandas, Matplotlib, Seaborn, EDA).</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_data">Data Science</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/freecodecamp-data-analysis-python.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Meta — React Basics -->
+                <article class="cert-card" data-cert-cat="web"
+                    data-cert-src="assets/certificates/meta-react-basics.pdf"
+                    data-cert-title-key="certs.c4.title"
+                    data-cert-issuer-key="certs.c4.issuer"
+                    data-cert-date-key="certs.c4.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--meta">
+                            <img src="assets/logos/certificates/meta.svg?v=2" alt="Logo Meta" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c4.date">10 Août</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c4.title">React Basics</h3>
+                    <p class="cert-meta" data-i18n="certs.c4.meta">Architecture par composants, gestion d'état (hooks, props), routage SPA et interfaces réactives modernes. Réf. CKZAJ7Z0HD2Y.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_web">Front-End</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/meta-react-basics.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Meta — Programming with JavaScript -->
+                <article class="cert-card" data-cert-cat="web"
+                    data-cert-src="assets/certificates/meta-programming-with-javascript.pdf"
+                    data-cert-title-key="certs.c6.title"
+                    data-cert-issuer-key="certs.c6.issuer"
+                    data-cert-date-key="certs.c6.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--meta">
+                            <img src="assets/logos/certificates/meta.svg?v=2" alt="Logo Meta" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c6.date">3 Juil.</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c6.title">Programming with JavaScript</h3>
+                    <p class="cert-meta" data-i18n="certs.c6.meta">JavaScript moderne (ES6+), programmation orientée objet et fonctionnelle, manipulation du DOM et tests unitaires. Réf. FGNBVLA2L35T.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_web">Front-End</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/meta-programming-with-javascript.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Meta — HTML and CSS in depth -->
+                <article class="cert-card" data-cert-cat="web"
+                    data-cert-src="assets/certificates/meta-html-css-in-depth.pdf"
+                    data-cert-title-key="certs.c5.title"
+                    data-cert-issuer-key="certs.c5.issuer"
+                    data-cert-date-key="certs.c5.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--meta">
+                            <img src="assets/logos/certificates/meta.svg?v=2" alt="Logo Meta" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c5.date">25 Juil.</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c5.title">HTML and CSS in depth</h3>
+                    <p class="cert-meta" data-i18n="certs.c5.meta">HTML5 sémantique, accessibilité web, mises en page CSS Grid &amp; Flexbox avancées et design responsive. Réf. E1CXOWR8XI00.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_web">Front-End</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/meta-html-css-in-depth.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. Meta — Version Control -->
+                <article class="cert-card" data-cert-cat="dev"
+                    data-cert-src="assets/certificates/meta-version-control.pdf"
+                    data-cert-title-key="certs.c8.title"
+                    data-cert-issuer-key="certs.c8.issuer"
+                    data-cert-date-key="certs.c8.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--meta">
+                            <img src="assets/logos/certificates/meta.svg?v=2" alt="Logo Meta" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c8.date">10 Juil.</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c8.title">Version Control</h3>
+                    <p class="cert-meta" data-i18n="certs.c8.meta">Gestion de code source avec Git, workflows collaboratifs GitHub, branches, revue de code et ligne de commande Linux. Réf. 81F5LVQIY0E0.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_tools">Git &amp; DevOps</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/meta-version-control.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Meta — Introduction to Front-End Development -->
+                <article class="cert-card" data-cert-cat="web"
+                    data-cert-src="assets/certificates/meta-intro-frontend-development.pdf"
+                    data-cert-title-key="certs.c7.title"
+                    data-cert-issuer-key="certs.c7.issuer"
+                    data-cert-date-key="certs.c7.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--meta">
+                            <img src="assets/logos/certificates/meta.svg?v=2" alt="Logo Meta" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c7.date">17 Juin</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c7.title">Introduction to Front-End Development</h3>
+                    <p class="cert-meta" data-i18n="certs.c7.meta">Architecture du Web, standards UI/UX, développement d'interfaces responsives et écosystème Front-End moderne. Réf. 89FHNTUWCLA0.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_web">Front-End</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/meta-intro-frontend-development.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 11. University of Leeds / FutureLearn — Intro to Python -->
+                <article class="cert-card" data-cert-cat="dev"
+                    data-cert-src="assets/certificates/leeds-futurelearn-intro-python.pdf"
+                    data-cert-title-key="certs.c11.title"
+                    data-cert-issuer-key="certs.c11.issuer"
+                    data-cert-date-key="certs.c11.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--leeds">
+                            <img src="assets/logos/certificates/leeds-futurelearn.svg?v=2" alt="Logo University of Leeds FutureLearn" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c11.date">2 Mai 2025</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c11.title">An Introduction to Programming Using Python</h3>
+                    <p class="cert-meta" data-i18n="certs.c11.meta">School of Computing (Click Start) — Algorithmique, logique propositionnelle et programmation Python (Score final : 93%).</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_prog">Python</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/leeds-futurelearn-intro-python.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 12. Alison — Diploma in Python Programming -->
+                <article class="cert-card" data-cert-cat="dev"
+                    data-cert-src="assets/certificates/alison-diploma-python-programming.pdf"
+                    data-cert-title-key="certs.c12.title"
+                    data-cert-issuer-key="certs.c12.issuer"
+                    data-cert-date-key="certs.c12.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--alison">
+                            <img src="assets/logos/certificates/alison.svg?v=2" alt="Logo Alison CPD" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c12.date">Certifié CPD</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c12.title">Diploma in Python Programming</h3>
+                    <p class="cert-meta" data-i18n="certs.c12.meta">Diplôme certifié CPD couvrant les structures de données Python, la programmation modulaire et la gestion des erreurs. Réf. 1535-48313298.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_prog">Python</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/alison-diploma-python-programming.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 9. Sololearn — Introduction to C -->
+                <article class="cert-card" data-cert-cat="dev"
+                    data-cert-src="assets/certificates/sololearn-introduction-to-c.pdf"
+                    data-cert-title-key="certs.c9.title"
+                    data-cert-issuer-key="certs.c9.issuer"
+                    data-cert-date-key="certs.c9.date">
+                    <div class="cert-card-head">
+                        <div class="cert-logo-box cert-logo-box--sololearn">
+                            <img src="assets/logos/certificates/sololearn.svg?v=2" alt="Logo Sololearn" class="cert-logo-img" loading="lazy" decoding="async">
+                        </div>
+                        <span class="cert-date" data-i18n="certs.c9.date">24 Déc. 2025</span>
+                    </div>
+                    <h3 class="cert-title" data-i18n="certs.c9.title">Introduction to C</h3>
+                    <p class="cert-meta" data-i18n="certs.c9.meta">Maîtrise théorique et pratique de la programmation en langage C : gestion mémoire, pointeurs, structures et fonctions. Réf. CC-CYXYBMZ9.</p>
+                    <div class="cert-card-foot">
+                        <span class="cert-cat-tag" data-i18n="certs.tag_prog">Programmation</span>
+                        <div class="cert-actions">
+                            <button type="button" class="cert-preview-btn" data-i18n-aria="certs.preview_aria" aria-label="Visualiser le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <span data-i18n="certs.btn_preview">Aperçu</span>
+                            </button>
+                            <a href="assets/certificates/sololearn-introduction-to-c.pdf" download
+                                class="cert-dl-btn" data-i18n-aria="certs.download_aria" aria-label="Télécharger le certificat">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section Galerie -->
+        <section id="gallery" class="page-width content-page" aria-labelledby="gallery-title">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow" data-i18n="gallery.eyebrow">06 // MOMENTS &amp; IMMERSION</div>
+                    <h2 id="gallery-title" class="section-title">
+                        <span class="section-title-badge" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                        </span>
+                        <span class="section-title-text" data-i18n="gallery.title">Galerie</span>
+                    </h2>
+                </div>
+                <div class="eyebrow" data-i18n="gallery.right_eyebrow">CHINE &bull; CONFÉRENCES &bull; ÉVÉNEMENTS</div>
+            </div>
+
+            <div class="gallery-filters" role="tablist" data-i18n-aria="gallery.filters_aria" aria-label="Filtrer la galerie par catégorie">
+                <button type="button" class="gallery-filter-btn is-active" role="tab" aria-selected="true"
+                    data-gallery-filter="all" data-i18n="gallery.filter_all">Tout</button>
+                <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+                    data-gallery-filter="china" data-i18n="gallery.filter_china">Chine</button>
+                <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+                    data-gallery-filter="conferences" data-i18n="gallery.filter_conferences">Conférences</button>
+                <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+                    data-gallery-filter="events" data-i18n="gallery.filter_events">Événements</button>
+            </div>
+
+            <!-- Grille Bento alimentée dynamiquement depuis GALLERY_ITEMS dans script.js -->
+            <div class="gallery-bento" id="gallery-grid" aria-live="polite"></div>
+        </section>
+
         <!-- Section Contact -->
         <section id="contact" class="page-width content-page" aria-labelledby="contact-title">
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">05 // CONTACT &amp; OPPORTUNITÉS</div>
+                    <div class="eyebrow" data-i18n="contact.eyebrow">07 // CONTACT &amp; OPPORTUNITÉS</div>
                     <h2 id="contact-title" class="section-title">
                         <span class="section-title-badge" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1045,52 +1909,89 @@
                                 <polyline points="22 6 12 13 2 6" />
                             </svg>
                         </span>
-                        <span class="section-title-text">Contact</span>
+                        <span class="section-title-text" data-i18n="contact.title">Contact</span>
                     </h2>
                 </div>
             </div>
 
             <div class="contact-layout">
                 <div>
-                    <h3 class="contact-lead">Un projet, un stage ou une opportunité ? Discutons-en.</h3>
-                    <p>
-                        Actuellement élève ingénieur à SupTech Santé, je suis ouvert et disponible pour des opportunités
-                        de
-                        <strong>stage</strong> ou d'<strong>alternance</strong> dans l'Intelligence Artificielle, la
-                        Data Science
+                    <h3 class="contact-lead" data-i18n="contact.lead">Un projet, un stage ou une opportunité ? Discutons-en.</h3>
+                    <p data-i18n-html="contact.p1">
+                        Actuellement élève ingénieur à SupTech Santé, je suis ouvert et disponible pour des opportunités de
+                        <strong>stage</strong> ou d'<strong>alternance</strong> dans l'Intelligence Artificielle, la Data Science
                         et le développement Web Full-Stack.
                     </p>
-                    <p>
-                        Pour échanger autour d'un défi technologique, explorer une collaboration ou intégrer vos
-                        équipes, contactez-moi directement.
+                    <p data-i18n="contact.p2">
+                        Pour échanger autour d'un défi technologique, explorer une collaboration ou intégrer vos équipes, contactez-moi directement via le formulaire ci-dessous.
                     </p>
-                    <a href="mailto:mohamed.hakioui2005@gmail.com" class="cta-button">
-                        ENVOYER UN EMAIL DIRECT &rarr;
-                    </a>
+
+                    <!-- Formulaire de contact connecté à Gmail via FormSubmit (AJAX POST JSON) -->
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="hidden" name="_subject" value="Nouveau message depuis le Portfolio — Mohamed Lhikioui">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <div class="contact-form-row">
+                            <div class="form-field">
+                                <label class="form-label" for="contact-name" data-i18n="contact.form_name">Nom complet</label>
+                                <input type="text" id="contact-name" name="name" class="form-input" required minlength="2"
+                                    data-i18n-placeholder="contact.form_name_ph" placeholder="Votre nom complet" autocomplete="name">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label" for="contact-email" data-i18n="contact.form_email">Adresse email</label>
+                                <input type="email" id="contact-email" name="email" class="form-input" required
+                                    data-i18n-placeholder="contact.form_email_ph" placeholder="vous@exemple.com" autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="contact-subject" data-i18n="contact.form_subject">Objet</label>
+                            <input type="text" id="contact-subject" name="subject" class="form-input" required minlength="3"
+                                data-i18n-placeholder="contact.form_subject_ph" placeholder="Stage, collaboration, opportunité...">
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="contact-message" data-i18n="contact.form_message">Message</label>
+                            <textarea id="contact-message" name="message" class="form-textarea" required minlength="10"
+                                data-i18n-placeholder="contact.form_message_ph" placeholder="Décrivez votre projet ou votre demande..."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit" id="contact-submit">
+                            <span class="form-spinner" id="contact-spinner" hidden aria-hidden="true"></span>
+                            <span id="contact-submit-text" data-i18n="contact.form_submit">Envoyer le message</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+
+                        <div class="form-status" id="contact-status" role="status" aria-live="polite" hidden></div>
+                    </form>
                 </div>
 
                 <div class="contact-details">
-                    <div class="eyebrow">COORDONNÉES</div>
-                    <h3>Mes coordonnées &amp; réseaux</h3>
+                    <div class="eyebrow" data-i18n="contact.coords_eyebrow">COORDONNÉES</div>
+                    <h3 data-i18n="contact.coords_title">Mes coordonnées &amp; réseaux</h3>
 
-                    <a href="mailto:mohamed.hakioui2005@gmail.com" aria-label="Envoyer un email à Mohamed Lhikioui">
+                    <a href="mailto:mohamed.hakioui2005@gmail.com">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                         </svg>
-                        <span><strong>Email :</strong> mohamed.hakioui2005@gmail.com</span>
+                        <span data-i18n-html="contact.email_line"><strong>Email :</strong> mohamed.hakioui2005@gmail.com</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
                     </a>
 
                     <a href="https://www.linkedin.com/in/mohamed-lhikioui-0aaa2a2a3" target="_blank"
-                        rel="noopener noreferrer" aria-label="Profil LinkedIn de Mohamed Lhikioui">
+                        rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
-                            </path>
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                             <rect width="4" height="12" x="2" y="9"></rect>
                             <circle cx="4" cy="4" r="2"></circle>
                         </svg>
@@ -1100,16 +2001,13 @@
                         </svg>
                     </a>
 
-                    <a href="https://github.com/Hakioui0575" target="_blank" rel="noopener noreferrer"
-                        aria-label="Profil GitHub de Mohamed Lhikioui">
+                    <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path
-                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
-                            </path>
+                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3.5 6 5.5 6-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
                             <path d="M9 18c-4.51 2-5-2-7-2"></path>
                         </svg>
-                        <span><strong>GitHub :</strong> github.com/Hakioui0575</span>
+                        <span><strong>GitHub :</strong> github.com/MohamedLhikioui</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
@@ -1118,38 +2016,51 @@
                     <p>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path
-                                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
-                            </path>
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
                             <circle cx="12" cy="10" r="3"></circle>
                         </svg>
-                        <span><strong>Localisation :</strong> Casablanca, Maroc</span>
+                        <span data-i18n-html="contact.location_line"><strong>Localisation :</strong> Casablanca, Maroc</span>
                     </p>
 
-                    <a href="tel:+212646510048" aria-label="Numéro de téléphone">
+                    <a href="tel:+212646510480">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path
-                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                            </path>
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                         </svg>
-                        <span><strong>Téléphone :</strong> +212 6 46 51 00 48</span>
+                        <span data-i18n-html="contact.phone_line"><strong>Téléphone :</strong> +212 6 46 51 04 80</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
                     </a>
 
-                    <a href="assets/cv.pdf" download="CV_Mohamed_Lhikioui.pdf" class="cta-button"
+                    <a href="assets/docs/CV_Mohamed_LHIKIOUI.pdf" download="CV_Mohamed_LHIKIOUI.pdf" target="_blank"
+                        rel="noopener noreferrer" class="cta-button" data-cv-link
                         style="margin-top: 20px; width: 100%; display: flex; justify-content: center; gap: 10px;"
-                        aria-label="Télécharger le CV de Mohamed Lhikioui en format PDF">
+                        data-i18n-aria="contact.cv_aria" aria-label="Télécharger le CV de Mohamed Lhikioui en format PDF">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        <span>TÉLÉCHARGER MON CV COMPLET (PDF)</span>
+                        <span data-i18n="contact.cv_btn">TÉLÉCHARGER MON CV COMPLET (PDF)</span>
                     </a>
+
+                    <!-- QR Code Scannable — Accès direct au CV PDF -->
+                    <div class="contact-qr-card" data-i18n-aria="contact.qr_aria" aria-label="QR Code pour télécharger le CV">
+                        <a href="assets/docs/CV_Mohamed_LHIKIOUI.pdf" download="CV_Mohamed_LHIKIOUI.pdf" target="_blank"
+                            rel="noopener noreferrer" class="contact-qr-box" data-cv-link data-i18n-aria="contact.cv_aria"
+                            aria-label="Télécharger le CV de Mohamed Lhikioui en format PDF">
+                            <img src="assets/docs/qr-cv.svg" alt="QR Code CV Mohamed Lhikioui" class="contact-qr-img" data-cv-qr loading="lazy" decoding="async">
+                        </a>
+                        <div class="contact-qr-info">
+                            <span class="contact-qr-tag" data-i18n="contact.qr_tag">SCANNER MON CV</span>
+                            <h4 class="contact-qr-title" data-i18n="contact.qr_title">Accès rapide sur mobile</h4>
+                            <p class="contact-qr-desc" data-i18n="contact.qr_desc">
+                                Scannez ce QR Code avec votre téléphone pour consulter et télécharger directement mon CV au format PDF.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1159,19 +2070,112 @@
     <footer class="site-footer page-width">
         <div class="footer-name">
             Mohamed LHIKIOUI
-            <span>Élève Ingénieur — SupTech Santé</span>
+            <span data-i18n="footer.role">Élève Ingénieur — SupTech Santé</span>
         </div>
-        <p>&copy; 2026 Mohamed Lhikioui - Tous droits réservés.</p>
+        <p data-i18n="footer.rights">&copy; Mohamed Lhikioui - Tous droits réservés.</p>
         <div class="footer-github">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path
                     d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
                 </path>
             </svg>
-            <a href="https://github.com/Hakioui0575" target="_blank"
-                rel="noopener noreferrer">github.com/Hakioui0575</a>
+            <a href="https://github.com/MohamedLhikioui" target="_blank"
+                rel="noopener noreferrer">github.com/MohamedLhikioui</a>
         </div>
     </footer>
+
+    <!-- Modale / Lightbox Interactive pour Prévisualiser les Certificats -->
+    <div class="cert-lightbox" id="cert-lightbox" role="dialog" aria-modal="true"
+        aria-labelledby="cert-lightbox-title" hidden>
+        <div class="cert-lightbox-backdrop" id="cert-lightbox-backdrop"></div>
+        <div class="cert-lightbox-dialog">
+            <div class="cert-lightbox-head">
+                <div class="cert-lightbox-meta">
+                    <span class="cert-lightbox-issuer" id="cert-lightbox-issuer"></span>
+                    <h3 class="cert-lightbox-title" id="cert-lightbox-title"></h3>
+                </div>
+                <div class="cert-lightbox-controls">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="cert-lightbox-btn cert-lightbox-btn--ghost"
+                        id="cert-lightbox-fullscreen">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <polyline points="9 21 3 21 3 15"></polyline>
+                            <line x1="21" y1="3" x2="14" y2="10"></line>
+                            <line x1="3" y1="21" x2="10" y2="14"></line>
+                        </svg>
+                        <span data-i18n="certs.modal_fullscreen">Plein écran</span>
+                    </a>
+                    <a href="#" download class="cert-lightbox-btn cert-lightbox-btn--primary"
+                        id="cert-lightbox-download">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span data-i18n="certs.modal_download">Télécharger</span>
+                    </a>
+                    <button type="button" class="cert-lightbox-close" id="cert-lightbox-close"
+                        data-i18n-aria="certs.modal_close" aria-label="Fermer l'aperçu">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="cert-lightbox-body">
+                <iframe class="cert-lightbox-frame" id="cert-lightbox-frame"
+                    title="Aperçu du certificat PDF"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale / Lightbox Plein Écran pour la Galerie -->
+    <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true"
+        aria-labelledby="gallery-lightbox-title" hidden>
+        <div class="gallery-lightbox-backdrop" id="gallery-lightbox-backdrop"></div>
+        <div class="gallery-lightbox-dialog">
+            <div class="gallery-lightbox-head">
+                <div class="gallery-lightbox-meta">
+                    <span class="gallery-lightbox-loc" id="gallery-lightbox-loc"></span>
+                    <h3 class="gallery-lightbox-title" id="gallery-lightbox-title"></h3>
+                </div>
+                <button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close"
+                    data-i18n-aria="gallery.modal_close" aria-label="Fermer la galerie">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="gallery-lightbox-stage">
+                <button type="button" class="gallery-lightbox-nav gallery-lightbox-nav--prev" id="gallery-lightbox-prev"
+                    data-i18n-aria="gallery.modal_prev" aria-label="Photo précédente">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <img class="gallery-lightbox-img" id="gallery-lightbox-img" alt="" hidden>
+                <div class="gallery-lightbox-empty" id="gallery-lightbox-empty" hidden></div>
+                <button type="button" class="gallery-lightbox-nav gallery-lightbox-nav--next" id="gallery-lightbox-next"
+                    data-i18n-aria="gallery.modal_next" aria-label="Photo suivante">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="gallery-lightbox-foot">
+                <p id="gallery-lightbox-caption"></p>
+                <span class="gallery-lightbox-counter" id="gallery-lightbox-counter"></span>
+            </div>
+        </div>
+    </div>
 
 </body>
 

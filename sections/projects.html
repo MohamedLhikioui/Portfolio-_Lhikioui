@@ -2,7 +2,7 @@
 <section id="projects" class="page-width home-projects content-page" aria-labelledby="projects-title">
     <div class="section-heading">
         <div>
-            <div class="eyebrow">04 // TRAVAUX &amp; CRÉATIONS</div>
+            <div class="eyebrow" data-i18n="proj.eyebrow">04 // TRAVAUX &amp; CRÉATIONS</div>
             <h2 id="projects-title" class="section-title">
                 <span class="section-title-badge" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -10,30 +10,30 @@
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                     </svg>
                 </span>
-                <span class="section-title-text">Projets Techniques</span>
+                <span class="section-title-text" data-i18n="proj.title">Projets Techniques</span>
             </h2>
         </div>
-        <a href="https://github.com/Hakioui0575" target="_blank" rel="noopener noreferrer" class="all-projects eyebrow">
+        <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer" class="all-projects eyebrow" data-i18n="proj.github_link">
             VOIR TOUT SUR GITHUB &rarr;
         </a>
     </div>
 
     <div class="project-grid">
-        <!-- Projet 1 : Lhikioui Care -->
+        <!-- Projet 1 : Lhikioui Care (SIH) -->
         <article class="project-card">
-            <div class="project-visual project-visual--logo">
+            <div class="project-visual project-visual--photo">
+                <img src="assets/logos/project-lhikioui-care-cover.jpg" alt="Hôpital Lhikioui - Lhikioui Care SIH" class="project-cover-img"
+                    loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-bar">
                 <span class="project-index">01</span>
-                <div class="project-logo-box">
-                    <img src="assets/logos/hopitalh.png" alt="Logo Hôpital Lhikioui" class="project-logo-img"
-                        loading="lazy" decoding="async">
-                </div>
-                <span class="project-category">SAAS // FULL-STACK &bull; DATA SCIENCE</span>
+                <span class="project-category" data-i18n="proj.p1.cat">SAAS // FULL-STACK &bull; DATA SCIENCE</span>
             </div>
 
             <div class="project-content">
-                <h3>Lhikioui Care</h3>
-                <p class="project-subtitle">
-                    Système d'Information interactif SaaS intégrant des modèles d'intelligence artificielle pour l'aide
+                <h3>Lhikioui Care — SIH</h3>
+                <p class="project-subtitle" data-i18n="proj.p1.subtitle">
+                    Système d'Information Hospitalier interactif SaaS intégrant des modèles d'intelligence artificielle pour l'aide
                     à la décision clinique.
                 </p>
 
@@ -45,18 +45,29 @@
                     <span>Scikit-Learn</span>
                 </div>
 
+                <div class="project-actions">
+                    <a href="https://github.com/MohamedLhikioui/lhikioui-care-sih" target="_blank" rel="noopener noreferrer"
+                        class="project-github-btn" data-project-repo="lhikioui-care">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
+                        <span data-i18n="proj.github_btn">Code source</span>
+                    </a>
+                </div>
+
                 <details>
                     <summary>
-                        <span>Détails techniques du projet</span>
+                        <span data-i18n="proj.details_summary">Détails techniques du projet</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
                         </svg>
                     </summary>
                     <div class="project-details">
-                        <p><strong>Mission :</strong> Conception et développement complet d'une solution logicielle web
+                        <p data-i18n-html="proj.p1.d1"><strong>Mission :</strong> Conception et développement complet d'une solution logicielle web
                             intégrant des workflows d'IA pour le traitement en temps réel des données de santé.</p>
-                        <p><strong>Réalisations :</strong> Interface interactive de consultation de données médicales,
+                        <p data-i18n-html="proj.p1.d2"><strong>Réalisations :</strong> Interface interactive de consultation de données médicales,
                             intégration de pipelines de classification prédictive et architecture backend fluide et
                             modulaire.</p>
                     </div>
@@ -66,31 +77,20 @@
 
         <!-- Projet 2 : HealthBridge AI -->
         <article class="project-card">
-            <div class="project-visual">
+            <div class="project-visual project-visual--photo project-visual--contain-light">
+                <img src="assets/logos/project-healthbridge-cover.jpg" alt="Logo HealthBridge AI - Smart Triage, Better Care, Healthier Futures" class="project-cover-img"
+                    loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-bar">
                 <span class="project-index">02</span>
-                <!-- Bridge Mark avec SVG Rouge & Noir -->
-                <div class="bridge-mark">
-                    <svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="31" cy="31" r="28" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5" />
-                        <path d="M15 39 C 21 23, 41 23, 47 39" stroke="#DC2626" stroke-width="2.5"
-                            stroke-linecap="round" />
-                        <line x1="20" y1="39" x2="20" y2="33" stroke="currentColor" stroke-width="1.5" />
-                        <line x1="26" y1="39" x2="26" y2="28" stroke="currentColor" stroke-width="1.5" />
-                        <line x1="31" y1="39" x2="31" y2="27" stroke="#DC2626" stroke-width="2" />
-                        <line x1="36" y1="39" x2="36" y2="28" stroke="currentColor" stroke-width="1.5" />
-                        <line x1="42" y1="39" x2="42" y2="33" stroke="currentColor" stroke-width="1.5" />
-                        <line x1="10" y1="39" x2="52" y2="39" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" />
-                    </svg>
-                </div>
-                <span class="project-category">R&amp;D // INNOVATION DE RUPTURE</span>
+                <span class="project-category" data-i18n="proj.p2.cat">R&amp;D // INNOVATION DE RUPTURE</span>
             </div>
 
             <div class="project-content">
                 <h3>HealthBridge AI</h3>
-                <p class="project-subtitle">
+                <p class="project-subtitle" data-i18n="proj.p2.subtitle">
                     Solution d'IA de rupture développée et soumise à la compétition internationale d'innovation
-                    étudiante 2026.
+                    étudiante.
                 </p>
 
                 <div class="project-award">
@@ -99,17 +99,27 @@
                         <circle cx="12" cy="8" r="6"></circle>
                         <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
                     </svg>
-                    <span>Bronze Award &mdash; China International Innovation Competition 2026</span>
+                    <span data-i18n="proj.p2.award">Bronze Award &mdash; China International Innovation Competition</span>
                 </div>
 
                 <div class="tags">
-                    <span>Intelligence Artificielle</span>
+                    <span data-i18n="proj.p2.tag1">Intelligence Artificielle</span>
                     <span>MedTech</span>
                     <span>R&amp;D</span>
-                    <span>China Competition 2026</span>
+                    <span>China Competition</span>
                 </div>
 
                 <div class="project-actions">
+                    <!-- TODO: Remplacer par le vrai lien GitHub si dépôt public dédié -->
+                    <a href="https://github.com/MohamedLhikioui" target="_blank" rel="noopener noreferrer"
+                        class="project-github-btn" data-project-repo="healthbridge-ai">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
+                        <span data-i18n="proj.github_btn">Code source</span>
+                    </a>
+
                     <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank" rel="noopener noreferrer"
                         class="project-cert-btn" aria-haspopup="dialog" aria-expanded="false"
                         aria-controls="healthbridge-cert-popover">
@@ -120,7 +130,7 @@
                             <line x1="16" y1="13" x2="8" y2="13"></line>
                             <line x1="16" y1="17" x2="8" y2="17"></line>
                         </svg>
-                        <span>Voir le certificat</span>
+                        <span data-i18n="proj.cert_btn">Voir le certificat</span>
                         <svg class="project-cert-ext" width="13" height="13" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                             aria-hidden="true">
@@ -130,11 +140,11 @@
                     </a>
 
                     <div id="healthbridge-cert-popover" class="cert-popover" role="dialog"
-                        aria-label="Aperçu du certificat HealthBridge AI" hidden>
+                        data-i18n-aria="proj.popover_aria" aria-label="Aperçu du certificat HealthBridge AI" hidden>
                         <div class="cert-popover-header">
                             <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank"
                                 rel="noopener noreferrer" class="cert-popover-cta">
-                                <span>Cliquer pour voir le PDF</span>
+                                <span data-i18n="proj.popover_cta">Cliquer pour voir le PDF</span>
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M7 17L17 7"></path>
@@ -142,34 +152,138 @@
                                 </svg>
                             </a>
                             <button type="button" class="cert-popover-close"
-                                aria-label="Fermer l'aperçu">&times;</button>
+                                data-i18n-aria="proj.popover_close" aria-label="Fermer l'aperçu">&times;</button>
                         </div>
                         <a href="assets/docs/certificat-healthbridge-ai.pdf" target="_blank" rel="noopener noreferrer"
                             class="cert-popover-preview"
-                            aria-label="Ouvrir le certificat HealthBridge AI en grand dans un nouvel onglet">
+                            data-i18n-aria="proj.popover_open_aria" aria-label="Ouvrir le certificat HealthBridge AI en grand dans un nouvel onglet">
                             <iframe class="cert-popover-frame" title="Miniature du certificat HealthBridge AI"
                                 tabindex="-1"
                                 data-src="assets/docs/certificat-healthbridge-ai.pdf#toolbar=0&amp;navpanes=0&amp;scrollbar=0&amp;view=FitH"></iframe>
-                            <span class="cert-popover-overlay">Cliquer pour voir le PDF</span>
+                            <span class="cert-popover-overlay" data-i18n="proj.popover_cta">Cliquer pour voir le PDF</span>
                         </a>
                     </div>
                 </div>
 
                 <details>
                     <summary>
-                        <span>Détails techniques du projet</span>
+                        <span data-i18n="proj.details_summary">Détails techniques du projet</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M9 18l6-6-6-6" />
                         </svg>
                     </summary>
                     <div class="project-details">
-                        <p><strong>Mission :</strong> Ingénierie et soumission d'une solution de pointe lors de la
-                            <em>China International College Students' Innovation Competition 2026</em> (Division Maroc).
+                        <p data-i18n-html="proj.p2.d1"><strong>Mission :</strong> Ingénierie et soumission d'une solution de pointe lors de la
+                            <em>China International College Students' Innovation Competition</em> (Division Maroc).
                         </p>
-                        <p><strong>Réalisations :</strong> Démarche R&amp;D exploratoire pour répondre aux verrous
+                        <p data-i18n-html="proj.p2.d2"><strong>Réalisations :</strong> Démarche R&amp;D exploratoire pour répondre aux verrous
                             technologiques du secteur, modélisation conceptuelle à haute valeur ajoutée et soutenance
                             technique d'excellence.</p>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <!-- Projet 3 : SGTM Document Management System -->
+        <article class="project-card">
+            <div class="project-visual project-visual--photo">
+                <img src="assets/logos/project-sgtm-cover.jpg" alt="Chantier SGTM - Document Management System" class="project-cover-img"
+                    loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-bar">
+                <span class="project-index">03</span>
+                <span class="project-category" data-i18n="proj.p3.cat">ENTERPRISE // FULL-STACK GED</span>
+            </div>
+
+            <div class="project-content">
+                <h3 data-i18n="proj.p3.title">SGTM — Document Management System</h3>
+                <p class="project-subtitle" data-i18n="proj.p3.subtitle">
+                    Plateforme web de gestion électronique documentaire (GED) et de planification des tâches conçue pour le Bureau d'Études de la SGTM.
+                </p>
+
+                <div class="tags">
+                    <span>React</span>
+                    <span>FastAPI</span>
+                    <span>Python</span>
+                    <span>MySQL</span>
+                    <span>REST API</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="https://github.com/MohamedLhikioui/SGTM-document-management-system" target="_blank" rel="noopener noreferrer"
+                        class="project-github-btn" data-project-repo="sgtm-dms">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
+                        <span data-i18n="proj.github_btn">Code source</span>
+                    </a>
+                </div>
+
+                <details>
+                    <summary>
+                        <span data-i18n="proj.details_summary">Détails techniques du projet</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </summary>
+                    <div class="project-details">
+                        <p data-i18n-html="proj.p3.d1"><strong>Mission :</strong> Conception complète (from scratch) d'un outil interne pour centraliser les documents techniques, suivre les validations et planifier les tâches des ingénieurs.</p>
+                        <p data-i18n-html="proj.p3.d2"><strong>Réalisations :</strong> API RESTful sécurisée avec FastAPI, base de données MySQL normalisée et tableau de bord interactif en React.</p>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <!-- Projet 4 : Medical Data Visualizer -->
+        <article class="project-card">
+            <div class="project-visual project-visual--photo">
+                <img src="assets/logos/project-medical-data-cover.jpg" alt="Medical Data Visualizer - Analyse cardiovasculaire" class="project-cover-img"
+                    loading="lazy" decoding="async">
+            </div>
+            <div class="project-meta-bar">
+                <span class="project-index">04</span>
+                <span class="project-category" data-i18n="proj.p4.cat">DATA SCIENCE // HEALTH ANALYTICS</span>
+            </div>
+
+            <div class="project-content">
+                <h3 data-i18n="proj.p4.title">Medical Data Visualizer</h3>
+                <p class="project-subtitle" data-i18n="proj.p4.subtitle">
+                    Pipeline d'analyse exploratoire (EDA) et de visualisation statistique de données médicales cardiovasculaires en Python.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>Seaborn</span>
+                    <span>Matplotlib</span>
+                    <span>NumPy</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="https://github.com/MohamedLhikioui/medical_data_visualizer" target="_blank" rel="noopener noreferrer"
+                        class="project-github-btn" data-project-repo="medical-data-visualizer">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
+                        <span data-i18n="proj.github_btn">Code source</span>
+                    </a>
+                </div>
+
+                <details>
+                    <summary>
+                        <span data-i18n="proj.details_summary">Détails techniques du projet</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </summary>
+                    <div class="project-details">
+                        <p data-i18n-html="proj.p4.d1"><strong>Mission :</strong> Nettoyage de données cliniques, calcul d'indicateurs biométriques (IMC) et extraction de corrélations liées aux pathologies cardiovasculaires.</p>
+                        <p data-i18n-html="proj.p4.d2"><strong>Réalisations :</strong> Génération automatisée de graphiques catégoriels et matrices de corrélation (heatmaps) avec Seaborn et Matplotlib.</p>
                     </div>
                 </details>
             </div>

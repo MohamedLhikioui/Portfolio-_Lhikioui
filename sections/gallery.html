@@ -1,0 +1,34 @@
+<!-- Section Galerie -->
+<section id="gallery" class="page-width content-page" aria-labelledby="gallery-title">
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow" data-i18n="gallery.eyebrow">06 // MOMENTS &amp; IMMERSION</div>
+            <h2 id="gallery-title" class="section-title">
+                <span class="section-title-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                </span>
+                <span class="section-title-text" data-i18n="gallery.title">Galerie</span>
+            </h2>
+        </div>
+        <div class="eyebrow" data-i18n="gallery.right_eyebrow">CHINE &bull; CONFÉRENCES &bull; ÉVÉNEMENTS</div>
+    </div>
+
+    <div class="gallery-filters" role="tablist" data-i18n-aria="gallery.filters_aria" aria-label="Filtrer la galerie par catégorie">
+        <button type="button" class="gallery-filter-btn is-active" role="tab" aria-selected="true"
+            data-gallery-filter="all" data-i18n="gallery.filter_all">Tout</button>
+        <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+            data-gallery-filter="china" data-i18n="gallery.filter_china">Chine</button>
+        <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+            data-gallery-filter="conferences" data-i18n="gallery.filter_conferences">Conférences</button>
+        <button type="button" class="gallery-filter-btn" role="tab" aria-selected="false"
+            data-gallery-filter="events" data-i18n="gallery.filter_events">Événements</button>
+    </div>
+
+    <!-- Grille Bento alimentée dynamiquement depuis GALLERY_ITEMS dans script.js -->
+    <div class="gallery-bento" id="gallery-grid" aria-live="polite"></div>
+</section>
