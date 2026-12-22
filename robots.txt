@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedlhikioui.github.io/Portfolio-_Lhikioui/sitemap.xml
